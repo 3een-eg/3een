@@ -3462,6 +3462,41 @@
     applyLanguage(currentLang);
     renderProducts(true);
     checkAdminHash();
+    const submitBtn = document.getElementById('productSubmitBtn');
+    submitBtn.disabled = true;
+    errorBox.textContent = currentLang === 'ar' ? 'جاري رفع الصور...' : 'Uploading photos...';
+    
+    try {
+    const uploadTasks = [];
+    if (file) {
+      uploadTasks.push(
+        compressImage(file).then((f) => uploadToCloudinary(f)).then((url) => { photoUrl = url; })
+      );
+    }
+  
+    const rowEntries = variantRows
+      .map((row) => ({
+        name: row.querySelector('.variant-name-input').value.trim(),
+        file: row.querySelector('.variant-file-input').files?.[0] || null,
+        url: row.querySelector('.variant-url-input').value.trim()
+      }))
+      .filter((entry) => entry.name);
+  
+    const colorResults = await Promise.all([
+      ...uploadTasks,
+      ...rowEntries.map(async (entry) => {
+        const finalUrl = entry.file
+          ? await uploadToCloudinary(await compressImage(entry.file))
+          : entry.url;
+        return { name: entry.name, image_url: finalUrl };
+      })
+    ]);
+  
+    const colors = colorResults.slice(uploadTasks.length);
+    // ...same photoUrl fallback + supabase insert/update...
+  } finally {
+    submitBtn.disabled = false;
+  }
   </script>
 </body>
 </html>
