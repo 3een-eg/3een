@@ -877,7 +877,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, opacity 0.25s ease;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
     }
 
     .product-card:hover .product-img-wrap img {
@@ -1026,93 +1026,6 @@
     .product-delete-btn:hover {
       transform: translateY(-1px);
       background: rgba(160, 35, 35, 0.16);
-    }
-
-    /* Admin per-color rows inside Add/Edit modal */
-    .color-variants-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .color-variant-row {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(44, 34, 30, 0.14);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .color-variant-top {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .color-variant-top input[type="text"] {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 10px;
-    }
-
-    .color-variant-remove {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(160, 35, 35, 0.25);
-      background: rgba(160, 35, 35, 0.08);
-      color: #8f1d1d;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .color-variant-remove:hover {
-      background: rgba(160, 35, 35, 0.16);
-    }
-
-    .color-variant-img-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .color-variant-img-inputs input {
-      padding: 8px 10px;
-      font-size: 0.84rem;
-      border-radius: 10px;
-    }
-
-    .color-variant-preview {
-      width: 100%;
-      height: 110px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: none;
-    }
-
-    .color-variant-preview.visible {
-      display: block;
-    }
-
-    .add-color-variant-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px dashed rgba(44, 34, 30, 0.35);
-      background: rgba(255, 255, 255, 0.6);
-      color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .add-color-variant-btn:hover {
-      background: var(--gold-soft);
-      border-color: var(--gold-deep);
     }
 
     /* Centered Floating Bag Box Modal */
@@ -1599,14 +1512,34 @@
       gap: 10px;
     }
 
-    .payment-whatsapp-btn {
+    .payment-confirm-btn {
       width: 100%;
       padding: 16px 22px;
       border-radius: 999px;
       border: none;
+      background: var(--ink);
+      color: var(--on-gold);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .payment-confirm-btn:hover {
+      background: var(--gold);
+      color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(44, 34, 30, 0.16);
+    }
+
+    .payment-whatsapp-btn {
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 999px;
+      border: none;
       background: #1f6f43;
       color: #FFFFFF;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       text-decoration: none;
       text-align: center;
@@ -1641,7 +1574,7 @@
     }
 
     .admin-modal {
-      width: min(560px, 100%);
+      width: min(520px, 100%);
       max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-cream);
@@ -1898,8 +1831,7 @@
         border-radius: 16px;
       }
 
-      .payment-methods,
-      .color-variant-img-inputs {
+      .payment-methods {
         grid-template-columns: 1fr;
       }
 
@@ -2157,6 +2089,7 @@
       </div>
 
       <div class="payment-actions">
+        <button type="button" class="payment-confirm-btn" id="confirmOrderFormBtn" data-i18n="continueOrderForm">Continue to order form</button>
         <a class="payment-whatsapp-btn" id="paymentWhatsappBtn" href="https://wa.me/201103380849" target="_blank" rel="noreferrer" data-i18n="whatsappBtn">WhatsApp Chat ↗</a>
       </div>
     </div>
@@ -2211,19 +2144,18 @@
           <textarea id="prodDesc" required data-i18n-placeholder="descPlaceholder" placeholder="Notes, materials, burn time, or dimensions..."></textarea>
         </div>
         <div class="admin-field">
-          <label for="prodPhotoFile" data-i18n="photoUploadLabel">Default Photo Upload</label>
+          <label for="prodColors" data-i18n="colorsLabel">Available Colors</label>
+          <input type="text" id="prodColors" data-i18n-placeholder="colorsPlaceholder" placeholder="e.g. Ivory, Amber, Black">
+          <p class="admin-field-hint" data-i18n="colorsHint">Separate colors with commas (e.g. Ivory, Amber, Black).</p>
+        </div>
+        <div class="admin-field">
+          <label for="prodPhotoFile" data-i18n="photoUploadLabel">Photo Upload</label>
           <input type="file" id="prodPhotoFile" accept="image/*">
         </div>
         <div class="admin-field">
-          <label for="prodPhotoUrl" data-i18n="photoUrlLabel">Or Default Photo URL</label>
+          <label for="prodPhotoUrl" data-i18n="photoUrlLabel">Or Photo URL</label>
           <input type="url" id="prodPhotoUrl" placeholder="https://...">
           <img id="prodPreview" class="admin-preview" alt="Preview">
-        </div>
-        <div class="admin-field">
-          <label data-i18n="colorsLabel">Available Colors &amp; Images</label>
-          <div id="colorVariantsList" class="color-variants-list"></div>
-          <button type="button" class="add-color-variant-btn" id="addColorVariantBtn" data-i18n="addColorBtn">+ Add Color</button>
-          <p class="admin-field-hint" data-i18n="colorsHint">Add a color name and optionally upload a photo or paste a URL for that color.</p>
           <div class="admin-error" id="productError"></div>
         </div>
         <div class="modal-footer">
@@ -2271,6 +2203,8 @@
       '3EEN15': 15,
       // 'NEWCODE': 20,
     };
+
+    const TALLY_FORM_URL = 'https://tally.so/r/RWL1Yl';
 
     const CONTACT = {
       whatsapp: '201103380849',
@@ -2392,11 +2326,9 @@
         logoutBtn: 'Log Out',
         editBtn: 'Edit',
         deleteBtn: 'Delete',
-        colorsLabel: 'Available Colors & Images',
-        addColorBtn: '+ Add Color',
-        colorNamePlaceholder: 'Color name (e.g. Ivory)',
-        colorUrlPlaceholder: 'Color photo URL (optional)',
-        colorsHint: 'Add a color name and optionally upload a photo or paste a URL for that color.',
+        colorsLabel: 'Available Colors',
+        colorsPlaceholder: 'e.g. Ivory, Amber, Black',
+        colorsHint: 'Separate colors with commas (e.g. Ivory, Amber, Black).',
         colorLabel: 'Color',
         selectColorLabel: 'Select color',
         removeBtn: 'Remove',
@@ -2428,6 +2360,7 @@
         instapayBtn: 'InstaPay (01021293427) ↗',
         instagramBtn: 'Instagram ↗',
         tiktokBtn: 'TikTok ↗',
+        continueOrderForm: 'Continue to order form',
         loginTitle: 'Owner Admin Login',
         loginSub: 'Enter your Supabase owner email and password to manage products.',
         emailLabel: 'Owner Email',
@@ -2445,8 +2378,8 @@
         pricePlaceholder: 'e.g. EGP 650',
         descLabel: 'Description',
         descPlaceholder: 'Notes, materials, burn time, or dimensions...',
-        photoUploadLabel: 'Default Photo Upload',
-        photoUrlLabel: 'Or Default Photo URL',
+        photoUploadLabel: 'Photo Upload',
+        photoUrlLabel: 'Or Photo URL',
         cancelBtn: 'Cancel',
         saveCollectionBtn: 'Save to Collection',
         updateCollectionBtn: 'Save Changes',
@@ -2481,11 +2414,9 @@
         logoutBtn: 'خروج',
         editBtn: 'تعديل',
         deleteBtn: 'امسح',
-        colorsLabel: 'الألوان المتاحة وصورها',
-        addColorBtn: '+ ضيف لون',
-        colorNamePlaceholder: 'اسم اللون (مثال: عاجي)',
-        colorUrlPlaceholder: 'لينك صورة اللون (اختياري)',
-        colorsHint: 'اكتب اسم اللون وارفع صورته أو حط لينك الصورة.',
+        colorsLabel: 'الألوان المتاحة',
+        colorsPlaceholder: 'مثال: عاجي، عنبري، أسود',
+        colorsHint: 'افصل الألوان بفاصلة (مثال: عاجي، عنبري، أسود).',
         colorLabel: 'اللون',
         selectColorLabel: 'اختار اللون',
         removeBtn: 'شيل',
@@ -2517,6 +2448,7 @@
         instapayBtn: 'إنستاباي (01021293427) ↗',
         instagramBtn: 'إنستجرام ↗',
         tiktokBtn: 'تيك توك ↗',
+        continueOrderForm: 'كمل لنموذج الطلب',
         loginTitle: 'دخول الأدمن',
         loginSub: 'اكتب إيميل الأدمن والباسورد عشان تتحكم في المنتجات.',
         emailLabel: 'إيميل الأدمن',
@@ -2534,8 +2466,8 @@
         pricePlaceholder: 'مثال: EGP 650',
         descLabel: 'الوصف',
         descPlaceholder: 'الروايح، الخامات، مدة الاشتعال، أو المقاسات...',
-        photoUploadLabel: 'رفع الصورة الأساسية',
-        photoUrlLabel: 'أو لينك الصورة الأساسية',
+        photoUploadLabel: 'رفع صورة',
+        photoUrlLabel: 'أو لينك الصورة',
         cancelBtn: 'إلغاء',
         saveCollectionBtn: 'احفظ في الكوليكشن',
         updateCollectionBtn: 'حفظ التعديلات',
@@ -2633,45 +2565,19 @@
     );
     scrollHeaders.forEach((el) => headerObserver.observe(el));
 
-    // Helpers for color variants (supports both string[] and { name, image_url }[])
+    // Helpers for colors & bag keys
     function parseColors(raw) {
-      if (!raw) return [];
       if (Array.isArray(raw)) {
-        return raw
-          .map((c) => {
-            if (typeof c === 'string') {
-              const name = c.trim();
-              return name ? { name, image_url: '' } : null;
-            }
-            if (c && typeof c === 'object') {
-              const name = String(c.name || c.color || '').trim();
-              const image_url = String(c.image_url || c.image || c.photo_url || '').trim();
-              return name ? { name, image_url } : null;
-            }
-            return null;
-          })
-          .filter(Boolean);
+        return raw.map((c) => String(c).trim()).filter(Boolean);
       }
-      if (typeof raw === 'string') {
-        const trimmed = raw.trim();
-        if (!trimmed) return [];
-        try {
-          const parsed = JSON.parse(trimmed);
-          if (Array.isArray(parsed)) return parseColors(parsed);
-        } catch (_err) {
-          // Not JSON; fall back to comma-separated names
-        }
-        return trimmed
-          .split(/[,،]/)
-          .map((c) => c.trim())
-          .filter(Boolean)
-          .map((name) => ({ name, image_url: '' }));
-      }
-      return [];
+      return String(raw || '')
+        .split(/[,،]/)
+        .map((c) => c.trim())
+        .filter(Boolean);
     }
 
-    function getBagKey(productId, colorName) {
-      return `${productId}::${colorName || ''}`;
+    function getBagKey(productId, color) {
+      return `${productId}::${color || ''}`;
     }
 
     // Bag, Promo Codes & Payment Modal System
@@ -2711,6 +2617,7 @@
     const closePaymentBtn = document.getElementById('closePaymentBtn');
     const whatsappOrderLink = document.getElementById('whatsappOrderLink');
     const paymentWhatsappBtn = document.getElementById('paymentWhatsappBtn');
+    const confirmOrderFormBtn = document.getElementById('confirmOrderFormBtn');
 
     function parsePrice(priceStr) {
       const num = parseFloat(String(priceStr || '').replace(/[^0-9.]/g, ''));
@@ -2733,20 +2640,14 @@
       bagDrawer.setAttribute('aria-hidden', 'true');
     }
 
-    function addToBag(item, chosenColorName = '') {
-      const variants = parseColors(item.colors);
-      const selectedVariant =
-        variants.find((v) => v.name === chosenColorName) ||
-        variants[0] ||
-        null;
-      const color = selectedVariant ? selectedVariant.name : '';
-      const photo_url = (selectedVariant && selectedVariant.image_url) || item.photo_url || '';
+    function addToBag(item, chosenColor = '') {
+      const colors = parseColors(item.colors);
+      const color = chosenColor || colors[0] || '';
       const key = getBagKey(item.id, color);
 
       const existing = bag.find((b) => (b.key || getBagKey(b.id, b.color || '')) === key);
       if (existing) {
         existing.qty += 1;
-        existing.photo_url = photo_url;
       } else {
         bag.push({
           key,
@@ -2754,7 +2655,7 @@
           name: item.name,
           price: item.price,
           color,
-          photo_url,
+          photo_url: item.photo_url || '',
           qty: 1
         });
       }
@@ -2815,6 +2716,23 @@
       setPromoMessage('', '');
     }
 
+    function buildTallyOrderUrl() {
+      const { subtotal, shipping, discountPercent, discountAmount, total } = getOrderTotals();
+      const itemsText = bag.map(formatBagItemText).join(', ');
+      const params = new URLSearchParams({
+        items: itemsText,
+        subtotal: String(subtotal),
+        shipping: String(shipping),
+        promo: appliedPromo ? appliedPromo.code : '',
+        discount_percent: String(discountPercent),
+        discount_egp: String(discountAmount),
+        payment: selectedPayment.toUpperCase(),
+        total: String(total),
+        lang: currentLang
+      });
+      return `${TALLY_FORM_URL}?${params.toString()}`;
+    }
+
     function updateCheckoutLinks() {
       const { discountPercent, discountAmount, total } = getOrderTotals();
       const itemsText = bag.map(formatBagItemText).join(', ');
@@ -2826,10 +2744,8 @@
       );
       const waHref = `https://wa.me/${CONTACT.whatsapp}?text=${message}`;
       whatsappOrderLink.href = waHref;
-      if (paymentWhatsappBtn) {
-        paymentWhatsappBtn.href = waHref;
-        paymentWhatsappBtn.textContent = `${I18N[currentLang].whatsappBtn} — EGP ${total.toLocaleString()}`;
-      }
+      if (paymentWhatsappBtn) paymentWhatsappBtn.href = waHref;
+      confirmOrderFormBtn.textContent = `${I18N[currentLang].continueOrderForm} — EGP ${total.toLocaleString()}`;
     }
 
     function renderBag() {
@@ -2964,6 +2880,13 @@
       });
     }
 
+    confirmOrderFormBtn.addEventListener('click', () => {
+      const targetUrl = buildTallyOrderUrl();
+      markPromoUsed();
+      renderBag();
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    });
+
     openBagBtn.addEventListener('click', openBag);
     closeBagBtn.addEventListener('click', closeBag);
     footerBagLink.addEventListener('click', (e) => {
@@ -3008,84 +2931,14 @@
     const loginForm = document.getElementById('loginForm');
     const productForm = document.getElementById('productForm');
     const prodCategory = document.getElementById('prodCategory');
+    const prodColors = document.getElementById('prodColors');
     const prodPhotoFile = document.getElementById('prodPhotoFile');
     const prodPhotoUrl = document.getElementById('prodPhotoUrl');
     const prodPreview = document.getElementById('prodPreview');
-    const colorVariantsList = document.getElementById('colorVariantsList');
-    const addColorVariantBtn = document.getElementById('addColorVariantBtn');
 
     let currentSession = null;
     let cachedProducts = null;
     let editingProduct = null;
-
-    function addColorVariantRow(variant = { name: '', image_url: '' }) {
-      const row = document.createElement('div');
-      row.className = 'color-variant-row';
-
-      const top = document.createElement('div');
-      top.className = 'color-variant-top';
-
-      const nameInput = document.createElement('input');
-      nameInput.type = 'text';
-      nameInput.className = 'variant-name-input';
-      nameInput.placeholder = I18N[currentLang].colorNamePlaceholder;
-      nameInput.value = variant.name || '';
-
-      const removeBtn = document.createElement('button');
-      removeBtn.type = 'button';
-      removeBtn.className = 'color-variant-remove';
-      removeBtn.textContent = I18N[currentLang].removeBtn;
-      removeBtn.addEventListener('click', () => row.remove());
-
-      top.append(nameInput, removeBtn);
-
-      const imgInputs = document.createElement('div');
-      imgInputs.className = 'color-variant-img-inputs';
-
-      const fileInput = document.createElement('input');
-      fileInput.type = 'file';
-      fileInput.accept = 'image/*';
-      fileInput.className = 'variant-file-input';
-
-      const urlInput = document.createElement('input');
-      urlInput.type = 'url';
-      urlInput.className = 'variant-url-input';
-      urlInput.placeholder = I18N[currentLang].colorUrlPlaceholder;
-      urlInput.value = variant.image_url || '';
-
-      imgInputs.append(fileInput, urlInput);
-
-      const preview = document.createElement('img');
-      preview.className = 'color-variant-preview';
-      preview.alt = 'Color preview';
-      if (variant.image_url) {
-        preview.src = variant.image_url;
-        preview.classList.add('visible');
-      }
-
-      fileInput.addEventListener('change', () => {
-        const file = fileInput.files && fileInput.files[0];
-        if (!file) return;
-        preview.src = URL.createObjectURL(file);
-        preview.classList.add('visible');
-      });
-
-      urlInput.addEventListener('input', () => {
-        if (fileInput.files && fileInput.files[0]) return;
-        const url = urlInput.value.trim();
-        if (url) {
-          preview.src = url;
-          preview.classList.add('visible');
-        } else {
-          preview.classList.remove('visible');
-        }
-      });
-
-      row.append(top, imgInputs, preview);
-      colorVariantsList.appendChild(row);
-    }
-
-    addColorVariantBtn.addEventListener('click', () => addColorVariantRow());
 
     function openModal(el) {
       el.classList.add('open');
@@ -3117,7 +2970,6 @@
     function openProductModalForEdit(item) {
       editingProduct = item;
       productForm.reset();
-      colorVariantsList.innerHTML = '';
       syncProductModalTexts();
       document.getElementById('productError').textContent = '';
 
@@ -3125,6 +2977,7 @@
       document.getElementById('prodName').value = item.name || '';
       document.getElementById('prodPrice').value = item.price || '';
       document.getElementById('prodDesc').value = item.description || '';
+      prodColors.value = parseColors(item.colors).join(', ');
       prodPhotoUrl.value = item.photo_url || '';
 
       if (item.photo_url) {
@@ -3135,9 +2988,6 @@
         prodPreview.classList.remove('visible');
       }
 
-      const existingColors = parseColors(item.colors);
-      existingColors.forEach((v) => addColorVariantRow(v));
-
       openModal(productModal);
     }
 
@@ -3145,25 +2995,13 @@
       const card = document.createElement('article');
       card.className = 'product-card';
 
-      const colors = parseColors(item.colors);
-      if (colors.length) {
-        const currentSelected = selectedColorsByProduct.get(item.id);
-        if (!currentSelected || !colors.some((c) => c.name === currentSelected)) {
-          selectedColorsByProduct.set(item.id, colors[0].name);
-        }
-      }
-
-      const activeColorName = selectedColorsByProduct.get(item.id) || '';
-      const activeVariant = colors.find((c) => c.name === activeColorName) || colors[0] || null;
-      const initialImgSrc = (activeVariant && activeVariant.image_url) || item.photo_url || '';
-
       const imgWrap = document.createElement('div');
       imgWrap.className = 'product-img-wrap';
-      const cardImg = document.createElement('img');
-      cardImg.alt = item.name;
-      if (initialImgSrc) {
-        cardImg.src = initialImgSrc;
-        imgWrap.appendChild(cardImg);
+      if (item.photo_url) {
+        const img = document.createElement('img');
+        img.src = item.photo_url;
+        img.alt = item.name;
+        imgWrap.appendChild(img);
       }
 
       const body = document.createElement('div');
@@ -3187,7 +3025,12 @@
       top.append(name, price);
       body.append(top, desc);
 
+      const colors = parseColors(item.colors);
       if (colors.length) {
+        if (!selectedColorsByProduct.has(item.id) || !colors.includes(selectedColorsByProduct.get(item.id))) {
+          selectedColorsByProduct.set(item.id, colors[0]);
+        }
+
         const colorsWrap = document.createElement('div');
         colorsWrap.className = 'product-colors-wrap';
 
@@ -3198,21 +3041,15 @@
         const colorsRow = document.createElement('div');
         colorsRow.className = 'product-colors-row';
 
-        colors.forEach((variant) => {
+        colors.forEach((color) => {
           const pill = document.createElement('button');
           pill.type = 'button';
-          pill.className = 'color-pill-btn' + (selectedColorsByProduct.get(item.id) === variant.name ? ' active' : '');
-          pill.textContent = variant.name;
+          pill.className = 'color-pill-btn' + (selectedColorsByProduct.get(item.id) === color ? ' active' : '');
+          pill.textContent = color;
           pill.addEventListener('click', () => {
-            selectedColorsByProduct.set(item.id, variant.name);
+            selectedColorsByProduct.set(item.id, color);
             colorsRow.querySelectorAll('.color-pill-btn').forEach((b) => b.classList.remove('active'));
             pill.classList.add('active');
-
-            const nextSrc = variant.image_url || item.photo_url || '';
-            if (nextSrc) {
-              if (!imgWrap.contains(cardImg)) imgWrap.appendChild(cardImg);
-              cardImg.src = nextSrc;
-            }
           });
           colorsRow.appendChild(pill);
         });
@@ -3346,7 +3183,6 @@
     addProductBtn.addEventListener('click', () => {
       editingProduct = null;
       productForm.reset();
-      colorVariantsList.innerHTML = '';
       syncProductModalTexts();
       prodPreview.src = '';
       prodPreview.classList.remove('visible');
@@ -3381,6 +3217,7 @@
       const name = document.getElementById('prodName').value.trim();
       const price = document.getElementById('prodPrice').value.trim();
       const description = document.getElementById('prodDesc').value.trim();
+      const colors = parseColors(prodColors.value);
       const file = prodPhotoFile.files && prodPhotoFile.files[0];
       let photoUrl = prodPhotoUrl.value.trim() || (editingProduct ? editingProduct.photo_url : '');
 
@@ -3391,30 +3228,6 @@
           errorBox.textContent = `Photo upload failed: ${err.message}`;
           return;
         }
-      }
-
-      const variantRows = Array.from(colorVariantsList.querySelectorAll('.color-variant-row'));
-      const colors = [];
-      for (const row of variantRows) {
-        const colorName = row.querySelector('.variant-name-input').value.trim();
-        if (!colorName) continue;
-        const colorFile = row.querySelector('.variant-file-input').files?.[0];
-        let colorImgUrl = row.querySelector('.variant-url-input').value.trim();
-
-        if (colorFile) {
-          try {
-            colorImgUrl = await uploadToCloudinary(colorFile);
-          } catch (err) {
-            errorBox.textContent = `Color "${colorName}" photo upload failed: ${err.message}`;
-            return;
-          }
-        }
-        colors.push({ name: colorName, image_url: colorImgUrl });
-      }
-
-      if (!photoUrl) {
-        const firstColorWithImg = colors.find((c) => c.image_url);
-        if (firstColorWithImg) photoUrl = firstColorWithImg.image_url;
       }
 
       if (!photoUrl) {
