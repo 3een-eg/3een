@@ -1957,6 +1957,64 @@
       border-color: var(--gold-deep);
       box-shadow: 0 0 0 3px rgba(240, 176, 56, 0.2);
     }
+
+    /* Accessories Men / Women sub-categories */
+    .acc-subcat-block {
+      margin-top: 28px;
+    }
+
+    .acc-subcat-block:first-of-type {
+      margin-top: 12px;
+    }
+
+    .acc-subcat-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(44, 34, 30, 0.14);
+      display: inline-block;
+    }
+
+    /* Uploading product status message */
+    .upload-status-msg {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(240, 176, 56, 0.18);
+      border: 1px solid rgba(184, 121, 11, 0.35);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .upload-status-msg.visible {
+      display: flex;
+    }
+
+    .upload-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(44, 34, 30, 0.2);
+      border-top-color: var(--gold-deep);
+      border-radius: 50%;
+      animation: spinUpload 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spinUpload {
+      to { transform: rotate(360deg); }
+    }
+
+    #productSubmitBtn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
   </style>
 </head>
 <body>
@@ -2125,21 +2183,20 @@
         <div class="collection-group-header">
           <h3 class="collection-group-title" data-i18n="accTitle">Accessories</h3>
         </div>
-        <div class="collection-grid" id="accessoriesGrid"></div>
-      </section>
 
-      <section class="collection-group" id="men-collection">
-        <div class="collection-group-header">
-          <h3 class="collection-group-title" data-i18n="menTitle">Men</h3>
+        <div class="acc-subcat-block" id="men-collection">
+          <h4 class="acc-subcat-title" data-i18n="menTitle">Men</h4>
+          <div class="collection-grid" id="menGrid"></div>
         </div>
-        <div class="collection-grid" id="menGrid"></div>
-      </section>
 
-      <section class="collection-group" id="women-collection">
-        <div class="collection-group-header">
-          <h3 class="collection-group-title" data-i18n="womenTitle">Women</h3>
+        <div class="acc-subcat-block" id="women-collection">
+          <h4 class="acc-subcat-title" data-i18n="womenTitle">Women</h4>
+          <div class="collection-grid" id="womenGrid"></div>
         </div>
-        <div class="collection-grid" id="womenGrid"></div>
+
+        <div class="acc-subcat-block" id="acc-general-block" style="display: none;">
+          <div class="collection-grid" id="accessoriesGrid"></div>
+        </div>
       </section>
     </div>
   </section>
@@ -2262,9 +2319,9 @@
           <label for="prodCategory" data-i18n="categoryLabel">Product Type</label>
           <select id="prodCategory" required>
             <option value="candles" data-i18n="candlesTitle">Candles</option>
-            <option value="accessories" data-i18n="accTitle">Accessories</option>
-            <option value="men" data-i18n="menTitle">Men</option>
-            <option value="women" data-i18n="womenTitle">Women</option>
+            <option value="men" data-i18n="accMenOption">Accessories — Men</option>
+            <option value="women" data-i18n="accWomenOption">Accessories — Women</option>
+            <option value="accessories" data-i18n="accTitle">Accessories (General)</option>
           </select>
         </div>
         <div class="admin-field">
@@ -2294,9 +2351,13 @@
           <input type="url" id="prodPhotoUrl" placeholder="https://...">
           <img id="prodPreview" class="admin-preview" alt="Preview">
           <div class="admin-error" id="productError"></div>
+          <div class="upload-status-msg" id="uploadStatusMsg" role="status" aria-live="polite">
+            <span class="upload-spinner" aria-hidden="true"></span>
+            <span id="uploadStatusText" data-i18n="uploadingProduct">Uploading product...</span>
+          </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="admin-pill-btn" data-close="productModal" data-i18n="cancelBtn">Cancel</button>
+          <button type="button" class="admin-pill-btn" data-close="productModal" id="productCancelBtn" data-i18n="cancelBtn">Cancel</button>
           <button type="submit" class="admin-pill-btn gold" id="productSubmitBtn" data-i18n="saveCollectionBtn">Save to Collection</button>
         </div>
       </form>
@@ -2457,6 +2518,11 @@
         accTitle: 'Accessories',
         menTitle: 'Men',
         womenTitle: 'Women',
+        accMenOption: 'Accessories — Men',
+        accWomenOption: 'Accessories — Women',
+        uploadingProduct: 'Uploading product...',
+        uploadingImages: 'Compressing & uploading images...',
+        savingProduct: 'Saving product to store...',
         addColorBtn: '+ Add Color',
         shippingZoneLabel: 'Shipping area (Track Express)',
         accDesc: 'Minimalist accents and crafted details designed to pair effortlessly with your favorite scents and daily routine.',
@@ -2549,6 +2615,11 @@
         accTitle: 'إكسسوارات',
         menTitle: 'رجالي',
         womenTitle: 'حريمي',
+        accMenOption: 'إكسسوارات — رجالي',
+        accWomenOption: 'إكسسوارات — حريمي',
+        uploadingProduct: 'جاري رفع المنتج...',
+        uploadingImages: 'جاري ضغط ورفع الصور...',
+        savingProduct: 'جاري حفظ المنتج في المتجر...',
         addColorBtn: '+ ضيف لون',
         shippingZoneLabel: 'منطقة الشحن (Track Express)',
         accDesc: 'تفاصيل بسيطة وشيك تليق على لبسك ومكتبك كل يوم.',
@@ -2916,7 +2987,7 @@
       appliedPromo = null;
       localStorage.removeItem(APPLIED_PROMO_KEY);
       promoCodeInput.value = '';
-      setPromoMessage('3een27', '10');
+      setPromoMessage('', '');
     }
 
     function buildTallyOrderUrl() {
@@ -3105,9 +3176,56 @@
     const CLOUDINARY_CLOUD_NAME = 'hnax3vlu';
     const CLOUDINARY_UPLOAD_PRESET = 'products_unsigned';
 
+    // Compress large images client-side before uploading so uploads are much faster
+    async function compressImage(file, maxDim = 1280, quality = 0.82) {
+      if (!file || !file.type.startsWith('image/')) return file;
+      // Skip tiny images (< 350 KB)
+      if (file.size < 350 * 1024) return file;
+      return new Promise((resolve) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) return resolve(file);
+              const compressed = new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), {
+                type: 'image/jpeg',
+                lastModified: Date.now()
+              });
+              resolve(compressed.size < file.size ? compressed : file);
+            },
+            'image/jpeg',
+            quality
+          );
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(file);
+        };
+        img.src = url;
+      });
+    }
+
     async function uploadToCloudinary(file) {
+      const readyFile = await compressImage(file);
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append('file', readyFile);
       formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
 
       const res = await fetch(
@@ -3202,21 +3320,21 @@
 
     async function collectColorVariants() {
       const rows = Array.from(colorVariantsList.querySelectorAll('.color-variant-row'));
-      const result = [];
-      for (const row of rows) {
+      const tasks = rows.map(async (row) => {
         const hex = row.querySelector('input[type="color"]').value;
         const name = row.querySelector('input[type="text"]').value.trim();
         const urlInput = row.querySelector('input[type="url"]');
         const fileInput = row.querySelector('input[type="file"]');
-        if (!name) continue;
+        if (!name) return null;
         let image = urlInput.value.trim();
         const file = fileInput.files && fileInput.files[0];
         if (file) {
           image = await uploadToCloudinary(file);
         }
-        result.push({ name, hex, image });
-      }
-      return result;
+        return { name, hex, image };
+      });
+      const results = await Promise.all(tasks);
+      return results.filter(Boolean);
     }
     const prodPhotoFile = document.getElementById('prodPhotoFile');
     const prodPhotoUrl = document.getElementById('prodPhotoUrl');
@@ -3413,8 +3531,13 @@
       if (!candles.length) candlesGrid.innerHTML = '<p class="sp-subtitle">—</p>';
       else candles.forEach((item) => candlesGrid.appendChild(createProductCard(item, authed)));
 
-      if (!accessories.length) accessoriesGrid.innerHTML = '<p class="sp-subtitle">—</p>';
-      else accessories.forEach((item) => accessoriesGrid.appendChild(createProductCard(item, authed)));
+      const accGeneralBlock = document.getElementById('acc-general-block');
+      if (accGeneralBlock) {
+        accGeneralBlock.style.display = accessories.length ? 'block' : 'none';
+      }
+      if (accessories.length) {
+        accessories.forEach((item) => accessoriesGrid.appendChild(createProductCard(item, authed)));
+      }
 
       if (menGrid) {
         if (!men.length) menGrid.innerHTML = '<p class="sp-subtitle">—</p>';
@@ -3530,62 +3653,75 @@
     productForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const errorBox = document.getElementById('productError');
+      const uploadStatusMsg = document.getElementById('uploadStatusMsg');
+      const uploadStatusText = document.getElementById('uploadStatusText');
+      const submitBtn = document.getElementById('productSubmitBtn');
+      const cancelBtn = document.getElementById('productCancelBtn');
+
       errorBox.textContent = '';
 
       const category = prodCategory.value;
       const name = document.getElementById('prodName').value.trim();
       const price = document.getElementById('prodPrice').value.trim();
       const description = document.getElementById('prodDesc').value.trim();
-      let colors = [];
-      try {
-        colors = await collectColorVariants();
-      } catch (err) {
-        errorBox.textContent = `Color image upload failed: ${err.message}`;
-        return;
-      }
       const file = prodPhotoFile.files && prodPhotoFile.files[0];
       let photoUrl = prodPhotoUrl.value.trim() || (editingProduct ? editingProduct.photo_url : '');
 
-      if (file) {
-        try {
-          photoUrl = await uploadToCloudinary(file);
-        } catch (err) {
-          errorBox.textContent = `Photo upload failed: ${err.message}`;
-          return;
-        }
-      }
+      const hasFilesToUpload = Boolean(file) || Array.from(colorVariantsList.querySelectorAll('input[type="file"]')).some((inp) => inp.files && inp.files[0]);
 
-      if (!photoUrl) {
+      if (!file && !photoUrl) {
         errorBox.textContent = currentLang === 'ar'
           ? 'ارفع صورة أو حط لينك صورة الأول.'
           : 'Please upload a photo or enter a photo URL.';
         return;
       }
 
-      const payload = { category, name, price, description, colors, photo_url: photoUrl };
+      // Show uploading product message & lock buttons to prevent double submits
+      submitBtn.disabled = true;
+      if (cancelBtn) cancelBtn.disabled = true;
+      uploadStatusText.textContent = hasFilesToUpload ? I18N[currentLang].uploadingImages : I18N[currentLang].uploadingProduct;
+      uploadStatusMsg.classList.add('visible');
 
-      if (editingProduct) {
-        const { error: updateError } = await supabase
-          .from('products')
-          .update(payload)
-          .eq('id', editingProduct.id);
-        if (updateError) {
-          errorBox.textContent = `Update failed: ${updateError.message}`;
-          return;
+      try {
+        // Upload main photo and all color variant photos IN PARALLEL for speed
+        const [uploadedMainUrl, colors] = await Promise.all([
+          file ? uploadToCloudinary(file) : Promise.resolve(photoUrl),
+          collectColorVariants()
+        ]);
+        photoUrl = uploadedMainUrl;
+
+        uploadStatusText.textContent = I18N[currentLang].savingProduct;
+        const payload = { category, name, price, description, colors, photo_url: photoUrl };
+
+        if (editingProduct) {
+          const { error: updateError } = await supabase
+            .from('products')
+            .update(payload)
+            .eq('id', editingProduct.id);
+          if (updateError) {
+            errorBox.textContent = `Update failed: ${updateError.message}`;
+            return;
+          }
+        } else {
+          const { error: insertError } = await supabase
+            .from('products')
+            .insert([payload]);
+          if (insertError) {
+            errorBox.textContent = `Save failed: ${insertError.message}`;
+            return;
+          }
         }
-      } else {
-        const { error: insertError } = await supabase
-          .from('products')
-          .insert([payload]);
-        if (insertError) {
-          errorBox.textContent = `Save failed: ${insertError.message}`;
-          return;
-        }
+
+        editingProduct = null;
+        closeModal(productModal);
+        renderProducts(true);
+      } catch (err) {
+        errorBox.textContent = `Upload failed: ${err.message}`;
+      } finally {
+        uploadStatusMsg.classList.remove('visible');
+        submitBtn.disabled = false;
+        if (cancelBtn) cancelBtn.disabled = false;
       }
-
-      editingProduct = null;
-      closeModal(productModal);
-      renderProducts(true);
     });
 
     supabase.auth.onAuthStateChange((_event, session) => {
