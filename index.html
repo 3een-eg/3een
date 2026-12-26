@@ -919,11 +919,54 @@
       color: var(--ink-muted);
     }
 
+    /* Color swatches / pills on product cards */
+    .product-colors-wrap {
+      margin-top: 4px;
+    }
+
+    .product-colors-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .product-colors-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .color-pill-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 34, 30, 0.2);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .color-pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-deep);
+    }
+
+    .color-pill-btn.active {
+      background: var(--ink);
+      color: var(--gold);
+      border-color: var(--ink);
+    }
+
     .product-card-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-top: auto;
       padding-top: 10px;
     }
@@ -949,6 +992,23 @@
       background: var(--gold);
       color: var(--ink);
       transform: scale(1.1) rotate(90deg);
+    }
+
+    .product-edit-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 121, 11, 0.35);
+      background: var(--gold-soft);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .product-edit-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(240, 176, 56, 0.28);
     }
 
     .product-delete-btn {
@@ -1090,6 +1150,12 @@
     .bag-item-title {
       font-weight: 700;
       font-size: 0.98rem;
+    }
+
+    .bag-item-color {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
     }
 
     .bag-item-price {
@@ -1551,6 +1617,12 @@
       font-size: 0.96rem;
     }
 
+    .admin-field-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
     .admin-preview {
       width: 100%;
       height: 170px;
@@ -1891,7 +1963,6 @@
           </a>
         </div>
         <div class="c1">
-          <!-- Replace src with your candles photo link -->
           <img src="candleimg.png" alt="Candles">
         </div>
       </div>
@@ -1906,7 +1977,6 @@
           </a>
         </div>
         <div class="c1">
-          <!-- Replace src with your accessories photo link -->
           <img src="wallet.png" alt="Accessories">
         </div>
       </div>
@@ -2048,10 +2118,10 @@
     </div>
   </div>
 
-  <!-- Add Product Modal -->
+  <!-- Add / Edit Product Modal -->
   <div class="admin-modal-backdrop" id="productModal" aria-hidden="true">
     <div class="admin-modal">
-      <h3 data-i18n="addModalTitle">Add Product</h3>
+      <h3 id="productModalTitle" data-i18n="addModalTitle">Add Product</h3>
       <p class="modal-sub" data-i18n="addModalSub">Upload a photo to Cloudinary or paste an image URL, then fill in the product details.</p>
       <form id="productForm">
         <div class="admin-field">
@@ -2074,6 +2144,11 @@
           <textarea id="prodDesc" required data-i18n-placeholder="descPlaceholder" placeholder="Notes, materials, burn time, or dimensions..."></textarea>
         </div>
         <div class="admin-field">
+          <label for="prodColors" data-i18n="colorsLabel">Available Colors</label>
+          <input type="text" id="prodColors" data-i18n-placeholder="colorsPlaceholder" placeholder="e.g. Ivory, Amber, Black">
+          <p class="admin-field-hint" data-i18n="colorsHint">Separate colors with commas (e.g. Ivory, Amber, Black).</p>
+        </div>
+        <div class="admin-field">
           <label for="prodPhotoFile" data-i18n="photoUploadLabel">Photo Upload</label>
           <input type="file" id="prodPhotoFile" accept="image/*">
         </div>
@@ -2085,7 +2160,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="admin-pill-btn" data-close="productModal" data-i18n="cancelBtn">Cancel</button>
-          <button type="submit" class="admin-pill-btn gold" data-i18n="saveCollectionBtn">Save to Collection</button>
+          <button type="submit" class="admin-pill-btn gold" id="productSubmitBtn" data-i18n="saveCollectionBtn">Save to Collection</button>
         </div>
       </form>
     </div>
@@ -2249,7 +2324,13 @@
         collectionTitle: 'Collection',
         addProductBtn: '+ Add Product',
         logoutBtn: 'Log Out',
+        editBtn: 'Edit',
         deleteBtn: 'Delete',
+        colorsLabel: 'Available Colors',
+        colorsPlaceholder: 'e.g. Ivory, Amber, Black',
+        colorsHint: 'Separate colors with commas (e.g. Ivory, Amber, Black).',
+        colorLabel: 'Color',
+        selectColorLabel: 'Select color',
         removeBtn: 'Remove',
         yourBag: 'Your bag',
         emptyBag: 'Your bag is empty. Add something you love.',
@@ -2288,6 +2369,7 @@
         passwordPlaceholder: 'Enter password',
         signInBtn: 'Sign In',
         addModalTitle: 'Add Product',
+        editModalTitle: 'Edit Product',
         addModalSub: 'Upload a photo to Cloudinary or paste an image URL, then fill in the product details.',
         categoryLabel: 'Product Type',
         nameLabel: 'Product Name',
@@ -2300,6 +2382,7 @@
         photoUrlLabel: 'Or Photo URL',
         cancelBtn: 'Cancel',
         saveCollectionBtn: 'Save to Collection',
+        updateCollectionBtn: 'Save Changes',
         copyright: '© 2026 3een',
         madeBy: 'Site made by Ali Mostafa ↗',
         tagline: 'From eye to eye.'
@@ -2329,7 +2412,13 @@
         collectionTitle: 'الكوليكشن',
         addProductBtn: '+ ضيف منتج',
         logoutBtn: 'خروج',
+        editBtn: 'تعديل',
         deleteBtn: 'امسح',
+        colorsLabel: 'الألوان المتاحة',
+        colorsPlaceholder: 'مثال: عاجي، عنبري، أسود',
+        colorsHint: 'افصل الألوان بفاصلة (مثال: عاجي، عنبري، أسود).',
+        colorLabel: 'اللون',
+        selectColorLabel: 'اختار اللون',
         removeBtn: 'شيل',
         yourBag: 'شنطتك',
         emptyBag: 'الشنطة فاضية دلوقتي.. اختار اللي عاجبك.',
@@ -2368,6 +2457,7 @@
         passwordPlaceholder: 'اكتب الباسورد',
         signInBtn: 'دخول',
         addModalTitle: 'إضافة منتج',
+        editModalTitle: 'تعديل المنتج',
         addModalSub: 'ارفع صورة على Cloudinary أو حط لينك صورة، وبعدين اكتب تفاصيل المنتج.',
         categoryLabel: 'نوع المنتج',
         nameLabel: 'اسم المنتج',
@@ -2380,6 +2470,7 @@
         photoUrlLabel: 'أو لينك الصورة',
         cancelBtn: 'إلغاء',
         saveCollectionBtn: 'احفظ في الكوليكشن',
+        updateCollectionBtn: 'حفظ التعديلات',
         copyright: '© 2026 3een',
         madeBy: 'تصميم وتطوير علي مصطفى ↗',
         tagline: 'من عين لعين.'
@@ -2388,6 +2479,19 @@
 
     const LANG_KEY = 'fete_lang_v1';
     let currentLang = localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en';
+
+    function syncProductModalTexts() {
+      const titleEl = document.getElementById('productModalTitle');
+      const submitEl = document.getElementById('productSubmitBtn');
+      if (!titleEl || !submitEl) return;
+      if (editingProduct) {
+        titleEl.textContent = I18N[currentLang].editModalTitle;
+        submitEl.textContent = I18N[currentLang].updateCollectionBtn;
+      } else {
+        titleEl.textContent = I18N[currentLang].addModalTitle;
+        submitEl.textContent = I18N[currentLang].saveCollectionBtn;
+      }
+    }
 
     function applyLanguage(lang) {
       currentLang = lang;
@@ -2409,6 +2513,7 @@
         if (I18N[lang][key]) el.placeholder = I18N[lang][key];
       });
 
+      syncProductModalTexts();
       renderBag();
       updateCheckoutLinks();
       renderProducts();
@@ -2460,16 +2565,36 @@
     );
     scrollHeaders.forEach((el) => headerObserver.observe(el));
 
+    // Helpers for colors & bag keys
+    function parseColors(raw) {
+      if (Array.isArray(raw)) {
+        return raw.map((c) => String(c).trim()).filter(Boolean);
+      }
+      return String(raw || '')
+        .split(/[,،]/)
+        .map((c) => c.trim())
+        .filter(Boolean);
+    }
+
+    function getBagKey(productId, color) {
+      return `${productId}::${color || ''}`;
+    }
+
     // Bag, Promo Codes & Payment Modal System
     const BAG_KEY = 'fete_bag_v1';
     const APPLIED_PROMO_KEY = 'fete_applied_promo_v1';
     const USED_PROMOS_KEY = 'fete_used_promos_v1';
     const SHIPPING_EGP = 120;
 
-    let bag = JSON.parse(localStorage.getItem(BAG_KEY) || '[]');
+    let bag = JSON.parse(localStorage.getItem(BAG_KEY) || '[]').map((item) => ({
+      ...item,
+      color: item.color || '',
+      key: item.key || getBagKey(item.id, item.color || '')
+    }));
     let appliedPromo = JSON.parse(localStorage.getItem(APPLIED_PROMO_KEY) || 'null');
     let usedPromos = JSON.parse(localStorage.getItem(USED_PROMOS_KEY) || '[]');
     let selectedPayment = 'cash';
+    const selectedColorsByProduct = new Map();
 
     const bagDrawer = document.getElementById('bagDrawer');
     const openBagBtn = document.getElementById('openBagBtn');
@@ -2515,12 +2640,32 @@
       bagDrawer.setAttribute('aria-hidden', 'true');
     }
 
-    function addToBag(item) {
-      const existing = bag.find((b) => b.id === item.id);
-      if (existing) existing.qty += 1;
-      else bag.push({ id: item.id, name: item.name, price: item.price, photo_url: item.photo_url || '', qty: 1 });
+    function addToBag(item, chosenColor = '') {
+      const colors = parseColors(item.colors);
+      const color = chosenColor || colors[0] || '';
+      const key = getBagKey(item.id, color);
+
+      const existing = bag.find((b) => (b.key || getBagKey(b.id, b.color || '')) === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({
+          key,
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          color,
+          photo_url: item.photo_url || '',
+          qty: 1
+        });
+      }
       saveBag();
       openBag();
+    }
+
+    function formatBagItemText(i) {
+      const colorPart = i.color ? ` [${i.color}]` : '';
+      return `${i.qty}x ${i.name}${colorPart} (${i.price})`;
     }
 
     function getOrderTotals() {
@@ -2573,7 +2718,7 @@
 
     function buildTallyOrderUrl() {
       const { subtotal, shipping, discountPercent, discountAmount, total } = getOrderTotals();
-      const itemsText = bag.map((i) => `${i.qty}x ${i.name} (${i.price})`).join(', ');
+      const itemsText = bag.map(formatBagItemText).join(', ');
       const params = new URLSearchParams({
         items: itemsText,
         subtotal: String(subtotal),
@@ -2590,7 +2735,7 @@
 
     function updateCheckoutLinks() {
       const { discountPercent, discountAmount, total } = getOrderTotals();
-      const itemsText = bag.map((i) => `${i.qty}x ${i.name} (${i.price})`).join(', ');
+      const itemsText = bag.map(formatBagItemText).join(', ');
       const promoLine = appliedPromo && discountAmount > 0
         ? `\nPromo: ${appliedPromo.code} (-${discountPercent}%, -EGP ${discountAmount})`
         : '';
@@ -2627,6 +2772,7 @@
       }
 
       bag.forEach((item) => {
+        const itemKey = item.key || getBagKey(item.id, item.color || '');
         const row = document.createElement('div');
         row.className = 'bag-item';
 
@@ -2638,10 +2784,19 @@
         const title = document.createElement('div');
         title.className = 'bag-item-title';
         title.textContent = item.name;
+        info.appendChild(title);
+
+        if (item.color) {
+          const colorEl = document.createElement('div');
+          colorEl.className = 'bag-item-color';
+          colorEl.textContent = `${I18N[currentLang].colorLabel}: ${item.color}`;
+          info.appendChild(colorEl);
+        }
 
         const price = document.createElement('div');
         price.className = 'bag-item-price';
         price.textContent = item.price;
+        info.appendChild(price);
 
         const qtyRow = document.createElement('div');
         qtyRow.className = 'bag-qty-row';
@@ -2652,7 +2807,9 @@
         minus.textContent = '−';
         minus.addEventListener('click', () => {
           item.qty -= 1;
-          if (item.qty <= 0) bag = bag.filter((b) => b.id !== item.id);
+          if (item.qty <= 0) {
+            bag = bag.filter((b) => (b.key || getBagKey(b.id, b.color || '')) !== itemKey);
+          }
           saveBag();
         });
 
@@ -2669,14 +2826,14 @@
         });
 
         qtyRow.append(minus, qty, plus);
-        info.append(title, price, qtyRow);
+        info.appendChild(qtyRow);
 
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'bag-remove-btn';
         remove.textContent = I18N[currentLang].removeBtn;
         remove.addEventListener('click', () => {
-          bag = bag.filter((b) => b.id !== item.id);
+          bag = bag.filter((b) => (b.key || getBagKey(b.id, b.color || '')) !== itemKey);
           saveBag();
         });
 
@@ -2774,12 +2931,14 @@
     const loginForm = document.getElementById('loginForm');
     const productForm = document.getElementById('productForm');
     const prodCategory = document.getElementById('prodCategory');
+    const prodColors = document.getElementById('prodColors');
     const prodPhotoFile = document.getElementById('prodPhotoFile');
     const prodPhotoUrl = document.getElementById('prodPhotoUrl');
     const prodPreview = document.getElementById('prodPreview');
 
     let currentSession = null;
     let cachedProducts = null;
+    let editingProduct = null;
 
     function openModal(el) {
       el.classList.add('open');
@@ -2806,6 +2965,30 @@
       addProductBtn.style.display = authed ? 'inline-flex' : 'none';
       adminAuthBtn.style.display = authed ? 'inline-flex' : 'none';
       adminAuthBtn.textContent = I18N[currentLang].logoutBtn;
+    }
+
+    function openProductModalForEdit(item) {
+      editingProduct = item;
+      productForm.reset();
+      syncProductModalTexts();
+      document.getElementById('productError').textContent = '';
+
+      prodCategory.value = item.category || 'candles';
+      document.getElementById('prodName').value = item.name || '';
+      document.getElementById('prodPrice').value = item.price || '';
+      document.getElementById('prodDesc').value = item.description || '';
+      prodColors.value = parseColors(item.colors).join(', ');
+      prodPhotoUrl.value = item.photo_url || '';
+
+      if (item.photo_url) {
+        prodPreview.src = item.photo_url;
+        prodPreview.classList.add('visible');
+      } else {
+        prodPreview.src = '';
+        prodPreview.classList.remove('visible');
+      }
+
+      openModal(productModal);
     }
 
     function createProductCard(item, authed) {
@@ -2842,10 +3025,50 @@
       top.append(name, price);
       body.append(top, desc);
 
+      const colors = parseColors(item.colors);
+      if (colors.length) {
+        if (!selectedColorsByProduct.has(item.id) || !colors.includes(selectedColorsByProduct.get(item.id))) {
+          selectedColorsByProduct.set(item.id, colors[0]);
+        }
+
+        const colorsWrap = document.createElement('div');
+        colorsWrap.className = 'product-colors-wrap';
+
+        const colorsLabel = document.createElement('div');
+        colorsLabel.className = 'product-colors-label';
+        colorsLabel.textContent = I18N[currentLang].selectColorLabel;
+
+        const colorsRow = document.createElement('div');
+        colorsRow.className = 'product-colors-row';
+
+        colors.forEach((color) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'color-pill-btn' + (selectedColorsByProduct.get(item.id) === color ? ' active' : '');
+          pill.textContent = color;
+          pill.addEventListener('click', () => {
+            selectedColorsByProduct.set(item.id, color);
+            colorsRow.querySelectorAll('.color-pill-btn').forEach((b) => b.classList.remove('active'));
+            pill.classList.add('active');
+          });
+          colorsRow.appendChild(pill);
+        });
+
+        colorsWrap.append(colorsLabel, colorsRow);
+        body.appendChild(colorsWrap);
+      }
+
       const actions = document.createElement('div');
       actions.className = 'product-card-actions';
 
       if (authed) {
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'product-edit-btn';
+        editBtn.textContent = I18N[currentLang].editBtn;
+        editBtn.addEventListener('click', () => openProductModalForEdit(item));
+        actions.appendChild(editBtn);
+
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'product-delete-btn';
@@ -2863,7 +3086,7 @@
       addBtn.className = 'add-to-bag-btn';
       addBtn.setAttribute('aria-label', `Add ${item.name} to bag`);
       addBtn.textContent = '+';
-      addBtn.addEventListener('click', () => addToBag(item));
+      addBtn.addEventListener('click', () => addToBag(item, selectedColorsByProduct.get(item.id) || ''));
       actions.appendChild(addBtn);
 
       body.appendChild(actions);
@@ -2958,7 +3181,9 @@
     });
 
     addProductBtn.addEventListener('click', () => {
+      editingProduct = null;
       productForm.reset();
+      syncProductModalTexts();
       prodPreview.src = '';
       prodPreview.classList.remove('visible');
       document.getElementById('productError').textContent = '';
@@ -2992,8 +3217,9 @@
       const name = document.getElementById('prodName').value.trim();
       const price = document.getElementById('prodPrice').value.trim();
       const description = document.getElementById('prodDesc').value.trim();
+      const colors = parseColors(prodColors.value);
       const file = prodPhotoFile.files && prodPhotoFile.files[0];
-      let photoUrl = prodPhotoUrl.value.trim();
+      let photoUrl = prodPhotoUrl.value.trim() || (editingProduct ? editingProduct.photo_url : '');
 
       if (file) {
         try {
@@ -3011,15 +3237,28 @@
         return;
       }
 
-      const { error: insertError } = await supabase
-        .from('products')
-        .insert([{ category, name, price, description, photo_url: photoUrl }]);
+      const payload = { category, name, price, description, colors, photo_url: photoUrl };
 
-      if (insertError) {
-        errorBox.textContent = `Save failed: ${insertError.message}`;
-        return;
+      if (editingProduct) {
+        const { error: updateError } = await supabase
+          .from('products')
+          .update(payload)
+          .eq('id', editingProduct.id);
+        if (updateError) {
+          errorBox.textContent = `Update failed: ${updateError.message}`;
+          return;
+        }
+      } else {
+        const { error: insertError } = await supabase
+          .from('products')
+          .insert([payload]);
+        if (insertError) {
+          errorBox.textContent = `Save failed: ${insertError.message}`;
+          return;
+        }
       }
 
+      editingProduct = null;
       closeModal(productModal);
       renderProducts(true);
     });
