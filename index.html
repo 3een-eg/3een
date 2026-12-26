@@ -26,1888 +26,222 @@
       --footer-muted: rgba(250, 247, 242, 0.68);
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { background: var(--bg-cream); color: var(--ink); font-family: "Manrope", "Cairo", sans-serif; overflow-x: hidden; }
+    html[dir="rtl"] body, html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4,
+    html[dir="rtl"] button, html[dir="rtl"] a, html[dir="rtl"] input, html[dir="rtl"] textarea, html[dir="rtl"] select, html[dir="rtl"] label {
+      font-family: "Cairo", "Outfit", sans-serif; letter-spacing: 0;
     }
-
-    body {
-      background: var(--bg-cream);
-      color: var(--ink);
-      font-family: "Manrope", "Cairo", sans-serif;
-      overflow-x: hidden;
-    }
-
-    html[dir="rtl"] body,
-    html[dir="rtl"] h1,
-    html[dir="rtl"] h2,
-    html[dir="rtl"] h3,
-    html[dir="rtl"] h4,
-    html[dir="rtl"] button,
-    html[dir="rtl"] a,
-    html[dir="rtl"] input,
-    html[dir="rtl"] textarea,
-    html[dir="rtl"] select,
-    html[dir="rtl"] label {
-      font-family: "Cairo", "Outfit", sans-serif;
-      letter-spacing: 0;
-    }
-
-    h1, h2, h3, h4, .headtext, .spheader, .sptags, .collection-main-title, .collection-group-title {
-      font-family: "Outfit", "Cairo", sans-serif;
-    }
-
-    /* Smooth hover animations across text, cards, and controls */
-    .headtext,
-    .eyebrow,
-    .headp,
-    .spheader,
-    .sp-subtitle,
-    .sptags,
-    .spdes,
-    .collection-main-title,
-    .collection-group-title,
-    .product-name,
-    .product-price,
-    .product-desc,
-    .footer-bottom span {
-      transition: color 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.28s ease;
-    }
-
-    .headp:hover,
-    .sp-subtitle:hover,
-    .spdes:hover,
-    .product-desc:hover,
-    .footer-bottom span:hover {
-      color: var(--ink);
-      transform: translateX(4px);
-    }
-
-    html[dir="rtl"] .headp:hover,
-    html[dir="rtl"] .sp-subtitle:hover,
-    html[dir="rtl"] .spdes:hover,
-    html[dir="rtl"] .product-desc:hover,
-    html[dir="rtl"] .footer-bottom span:hover {
-      transform: translateX(-4px);
-    }
-
-    .spheader:hover,
-    .sptags:hover,
-    .collection-main-title:hover,
-    .collection-group-title:hover,
-    .product-name:hover {
-      color: var(--gold-deep);
-      transform: translateY(-2px);
-      text-shadow: 0 8px 24px rgba(184, 121, 11, 0.18);
-    }
-
-    .eyebrow:hover,
-    .product-price:hover {
-      transform: translateY(-1px) scale(1.03);
-      display: inline-block;
-    }
+    h1, h2, h3, h4, .headtext, .spheader, .sptags, .collection-main-title, .collection-group-title { font-family: "Outfit", "Cairo", sans-serif; }
 
     /* Header */
     nav {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1240px, calc(100% - 32px));
-      min-height: 70px;
-      padding: 8px 18px 8px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      box-shadow: 0 16px 40px rgba(44, 34, 30, 0.08);
-      z-index: 999;
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      width: min(1240px, calc(100% - 32px)); min-height: 70px; padding: 8px 18px 8px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: var(--surface); backdrop-filter: blur(16px); border: 1px solid var(--line);
+      border-radius: 999px; box-shadow: 0 16px 40px rgba(44, 34, 30, 0.08); z-index: 999;
     }
-
-    nav:hover {
-      border-color: rgba(240, 176, 56, 0.35);
-      box-shadow: 0 20px 48px rgba(44, 34, 30, 0.12);
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      transition: transform 0.25s ease;
-    }
-
-    .brand-logo:hover {
-      transform: scale(1.04);
-    }
-
-    .brand-logo img {
-      height: 46px;
-      width: auto;
-      display: block;
-    }
-
-    .nav-links-list {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      list-style: none;
-    }
-
-    .nav-links-list a {
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: color 0.2s ease, transform 0.2s ease;
-      display: inline-block;
-    }
-
-    .nav-links-list a:hover {
-      color: var(--gold-deep);
-      transform: translateY(-1px);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .nav-socials {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      list-style: none;
-      margin-inline-end: 4px;
-    }
-
+    .nav-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+    .brand-logo img { height: 46px; width: auto; display: block; }
+    .nav-links-list { display: flex; align-items: center; gap: 18px; list-style: none; }
+    .nav-links-list a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .nav-links-list a:hover { color: var(--gold-deep); }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-socials { display: flex; align-items: center; gap: 6px; list-style: none; margin-inline-end: 4px; }
     .nav-socials a {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-      background: rgba(44, 34, 30, 0.05);
-      border: 1px solid rgba(44, 34, 30, 0.08);
-      text-decoration: none;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      color: var(--ink); background: rgba(44, 34, 30, 0.05); border: 1px solid rgba(44, 34, 30, 0.08); text-decoration: none;
     }
+    .nav-socials svg { width: 16px; height: 16px; fill: currentColor; }
+    .lang-circles { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(44, 34, 30, 0.06); border: 1px solid var(--line); }
+    .lang-circle-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: transparent; color: var(--ink-muted); font-size: 14px; font-weight: 700; cursor: pointer; }
+    .lang-circle-btn.active { background: var(--ink); color: var(--gold); }
+    .bag-nav-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: none; background: var(--ink); color: var(--on-gold); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .bag-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 800; }
 
-    .nav-socials a:hover {
-      background: var(--ink);
-      color: var(--gold);
-      transform: translateY(-2px) scale(1.06);
-    }
-
-    .nav-socials svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-    }
-
-    /* Circular E / ع Language Switcher */
-    .lang-circles {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(44, 34, 30, 0.06);
-      border: 1px solid var(--line);
-    }
-
-    .lang-circle-btn {
-      position: relative;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .lang-circle-btn:hover {
-      color: var(--ink);
-      transform: translateY(-1px) scale(1.06);
-    }
-
-    .lang-circle-btn.active {
-      background: var(--ink);
-      color: var(--gold);
-      transform: scale(1.08);
-      box-shadow: 0 0 0 2px rgba(240, 176, 56, 0.55), 0 8px 18px rgba(44, 34, 30, 0.22);
-    }
-
-    .bag-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: none;
-      background: var(--ink);
-      color: var(--on-gold);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .bag-nav-btn:hover {
-      background: var(--gold);
-      color: var(--ink);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(44, 34, 30, 0.16);
-    }
-
-    .bag-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: var(--ink);
-      font-size: 11px;
-      font-weight: 800;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .bag-nav-btn:hover .bag-count {
-      background: var(--ink);
-      color: var(--on-gold);
-    }
-
-    /* Burger Button — Phones Only */
-    .burger-btn {
-      display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--ink);
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 4px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .burger-btn span {
-      width: 16px;
-      height: 2px;
-      border-radius: 2px;
-      background: currentColor;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    .burger-btn.open span:nth-child(1) {
-      transform: translateY(6px) rotate(45deg);
-    }
-
-    .burger-btn.open span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .burger-btn.open span:nth-child(3) {
-      transform: translateY(-6px) rotate(-45deg);
-    }
-
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 94px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      width: calc(100% - 32px);
-      max-width: 440px;
-      padding: 20px;
-      border-radius: 26px;
-      background: rgba(247, 243, 236, 0.96);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      box-shadow: 0 24px 60px rgba(25, 23, 24, 0.2);
-      z-index: 998;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .mobile-menu.open {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
-    }
-
-    .mobile-menu-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .mobile-menu-links a {
-      display: block;
-      padding: 12px 14px;
-      border-radius: 14px;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 700;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .mobile-menu-links a:hover {
-      background: rgba(240, 176, 56, 0.16);
-      transform: translateX(4px);
-    }
-
-    .mobile-menu-socials {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-
-    .mobile-menu-socials a {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--ink);
-      color: var(--gold);
-      text-decoration: none;
-      transition: transform 0.2s ease;
-    }
-
-    .mobile-menu-socials a:hover {
-      transform: translateY(-2px) scale(1.06);
-    }
-
-    .mobile-menu-socials svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
+    .burger-btn { display: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,0.85); color: var(--ink); align-items: center; justify-content: center; flex-direction: column; gap: 4px; cursor: pointer; }
+    .burger-btn span { width: 16px; height: 2px; border-radius: 2px; background: currentColor; }
+    .mobile-menu { display: none; position: fixed; top: 94px; left: 50%; transform: translateX(-50%) translateY(-8px); width: calc(100% - 32px); max-width: 440px; padding: 20px; border-radius: 26px; background: rgba(247,243,236,0.96); backdrop-filter: blur(18px); border: 1px solid var(--line); z-index: 998; opacity: 0; pointer-events: none; transition: 0.22s ease; }
+    .mobile-menu.open { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .mobile-menu-links { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .mobile-menu-links a { display: block; padding: 12px 14px; border-radius: 14px; color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 700; }
+    .mobile-menu-socials { display: flex; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .mobile-menu-socials a { width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--ink); color: var(--gold); text-decoration: none; }
+    .mobile-menu-socials svg { width: 18px; height: 18px; fill: currentColor; }
 
     /* Hero */
-    .header {
-      min-height: 94vh;
-      width: 100%;
-      background:
-        radial-gradient(circle at 82% 24%, rgba(240, 176, 56, 0.18) 0%, transparent 44%),
-        radial-gradient(circle farthest-corner at 12% 18%, #FCF9F4 0%, var(--bg-cream) 52%, var(--bg-sand) 100%);
-      display: flex;
-      align-items: center;
-      padding: 128px 6% 72px;
-    }
-
-    .hero-inner {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      align-items: center;
-      gap: 48px;
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold-deep);
-      margin-bottom: 14px;
-    }
-
-    .headtext {
-      color: var(--ink);
-      font-size: clamp(3.4rem, 6.6vw, 5.7rem);
-      font-weight: 700;
-      line-height: 0.98;
-      letter-spacing: -0.03em;
-    }
-
-    .headtext:hover .eye {
-      color: var(--gold-deep);
-    }
-
-    .eye {
-      color: var(--gold);
-      transition: color 0.28s ease;
-    }
-
-    .headp {
-      color: var(--ink-muted);
-      margin-top: 20px;
-      font-size: 1.1rem;
-      line-height: 1.7;
-      max-width: 470px;
-    }
-
-    .hero-viewer-wrap {
-      position: relative;
-      justify-self: center;
-      width: min(530px, 100%);
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .hero-viewer-wrap:hover {
-      transform: translateY(-6px);
-    }
-
-    .header model-viewer {
-      width: 100%;
-      height: 520px;
-      border-radius: 36px 14px 36px 14px;
-      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--bg-warm) 100%);
-      border: 1px solid var(--line);
-      box-shadow: 0 24px 60px rgba(44, 34, 30, 0.08);
-      transition: box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-
-    .header model-viewer:hover {
-      border-color: rgba(240, 176, 56, 0.45);
-      box-shadow: 0 30px 72px rgba(44, 34, 30, 0.14);
-    }
-
-    model-viewer::part(default-progress-bar) {
-      display: none;
-    }
-
-    .btn-154 {
-      margin-top: 28px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 28px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--on-gold);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .btn-154 svg {
-      width: 18px;
-      height: 18px;
-      transition: transform 0.25s ease;
-    }
-
-    html[dir="rtl"] .btn-154 svg {
-      transform: rotate(180deg);
-    }
-
-    .btn-154:hover {
-      background: var(--gold);
-      color: var(--ink);
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px rgba(44, 34, 30, 0.16);
-    }
-
-    .btn-154:hover svg {
-      transform: translateX(4px);
-    }
-
-    html[dir="rtl"] .btn-154:hover svg {
-      transform: rotate(180deg) translateX(4px);
-    }
-
-    /* Second Page — creamy beige + calm gold fractal background */
-    .secondpage {
-      width: 100%;
-      position: relative;
-      overflow: hidden;
-      background: #EFE5D5;
-      padding: 112px 6%;
-      overflow-anchor: none;
-    }
-
-    #fractalBgCanvas {
-      position: absolute;
-      inset: -12%;
-      width: 124%;
-      height: 124%;
-      display: block;
-      z-index: 0;
-      filter: blur(18px);
-      pointer-events: none;
-    }
-
-    .spadjust {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .sp-intro {
-      text-align: center;
-      margin-bottom: 64px;
-    }
-
-    .scroll-header {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.55s ease-out, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .scroll-header.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .scroll-header.is-visible.sp-card {
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-
-    .spheader {
-      color: #1E1510;
-      font-size: clamp(2.3rem, 4.5vw, 3.8rem);
-      font-weight: 700;
-      line-height: 1.08;
-      text-shadow: 0 1px 10px rgba(247, 243, 236, 0.7);
-    }
-
-    .spheader span {
-      color: #2C221E;
-    }
-
-    .sp-intro .sp-subtitle {
-      color: rgba(30, 21, 16, 0.85);
-      font-size: 1.06rem;
-      margin-top: 12px;
-      font-weight: 600;
-    }
-
-    .sp-subtitle {
-      color: var(--ink-muted);
-      font-size: 1.05rem;
-    }
-
-    .sp-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 52px;
-      background: rgba(255, 250, 238, 0.86);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      border-radius: 32px;
-      padding: 44px 52px;
-      margin-bottom: 36px;
-      box-shadow: 0 24px 60px rgba(44, 28, 4, 0.14);
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-
-    .sp-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .sp-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(240, 176, 56, 0.45);
-      box-shadow: 0 30px 70px rgba(44, 28, 4, 0.22);
-    }
-
-    .sp-card.reverse {
-      flex-direction: row-reverse;
-    }
-
-    .sp-content {
-      flex: 1;
-    }
-
-    .sptags {
-      color: var(--ink);
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.06;
-      margin-bottom: 14px;
-    }
-
-    .spdes {
-      color: var(--ink-muted);
-      font-size: 1.06rem;
-      line-height: 1.65;
-      margin-bottom: 28px;
-      max-width: 420px;
-    }
-
-    /* Ready photo container (full size) + smaller framed image with hover animation */
-    .c1 {
-      position: relative;
-      flex: 1;
-      height: 310px;
-      border-radius: 24px;
-      background: #E7DDD0;
-      border: 1px solid rgba(44, 34, 30, 0.08);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .c1::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, transparent 35%, rgba(255, 248, 224, 0.35) 50%, transparent 65%);
-      transform: translateX(-120%);
-      transition: transform 0.7s ease;
-      pointer-events: none;
-    }
-
-    .c1:hover::after {
-      transform: translateX(120%);
-    }
-
-    .c1 img {
-      width: 78%;
-      height: 120%;
-      object-fit: cover;
-      display: block;
-      transform: scale(0.85);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
-    }
-
-    .c1:hover img {
-      transform: scale(0.9);
-      filter: saturate(1.08);
-    }
-
-    .sp-card.reverse .c1:hover img {
-      transform: scale(0.9);
-    }
-
-    .cbutton {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 26px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--on-gold);
-      font-size: 0.92rem;
-      font-weight: 700;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .cbutton:hover {
-      background: var(--gold-deep);
-      color: var(--on-gold);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(184, 121, 11, 0.24);
-    }
-
-    .cbutton .arrow {
-      width: 7px;
-      height: 7px;
-      border-top: 2px solid currentColor;
-      border-right: 2px solid currentColor;
-      transform: rotate(45deg);
-      transition: transform 0.25s ease;
-    }
-
-    .cbutton:hover .arrow {
-      transform: rotate(45deg) translate(2px, -2px);
-    }
-
-    html[dir="rtl"] .cbutton .arrow {
-      transform: rotate(-135deg);
-    }
-
-    html[dir="rtl"] .cbutton:hover .arrow {
-      transform: rotate(-135deg) translate(-2px, -2px);
-    }
-
-    /* Collection Section */
-    .collection {
-      min-height: 80vh;
-      width: 100%;
-      background: var(--bg-sand);
-      padding: 104px 6% 120px;
-    }
-
-    .admin-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .collection-main-title {
-      color: var(--ink);
-      font-size: clamp(3.2rem, 6vw, 5rem);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-
-    .admin-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .admin-pill-btn {
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(44, 34, 30, 0.18);
-      background: rgba(255, 255, 255, 0.78);
-      color: var(--ink);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .admin-pill-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(44, 34, 30, 0.14);
-    }
-
-    .admin-pill-btn.gold {
-      background: var(--gold);
-      border-color: transparent;
-      color: var(--ink);
-    }
-
-    .collection-group {
-      margin-top: 56px;
-      scroll-margin-top: 110px;
-    }
-
-    .collection-group-header {
-      margin-bottom: 24px;
-    }
-
-    .collection-group-title {
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .collection-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 28px;
-    }
-
-    .product-card {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(44, 34, 30, 0.08);
-      border-radius: 28px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.3s ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(240, 176, 56, 0.45);
-      box-shadow: 0 24px 52px rgba(44, 34, 30, 0.13);
-    }
-
-    .product-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, var(--bg-warm) 100%);
-      overflow: hidden;
-    }
-
-    .product-img-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, transparent 35%, rgba(255, 248, 224, 0.32) 50%, transparent 65%);
-      transform: translateX(-120%);
-      transition: transform 0.7s ease;
-      pointer-events: none;
-    }
-
-    .product-card:hover .product-img-wrap::after {
-      transform: translateX(120%);
-    }
-
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, opacity 0.25s ease;
-    }
-
-    .product-card:hover .product-img-wrap img {
-      transform: scale(1.06);
-      filter: saturate(1.06);
-    }
-
-    .product-body {
-      padding: 20px 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .product-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .product-name {
-      font-size: 1.22rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .product-price {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--gold-deep);
-      white-space: nowrap;
-    }
-
-    .product-desc {
-      font-size: 0.93rem;
-      line-height: 1.55;
-      color: var(--ink-muted);
-    }
+    .header { min-height: 94vh; width: 100%; background: radial-gradient(circle at 82% 24%, rgba(240,176,56,0.18) 0%, transparent 44%), radial-gradient(circle farthest-corner at 12% 18%, #FCF9F4 0%, var(--bg-cream) 52%, var(--bg-sand) 100%); display: flex; align-items: center; padding: 128px 6% 72px; }
+    .hero-inner { width: 100%; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr); align-items: center; gap: 48px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 14px; }
+    .headtext { color: var(--ink); font-size: clamp(3.4rem,6.6vw,5.7rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.03em; }
+    .eye { color: var(--gold); }
+    .headp { color: var(--ink-muted); margin-top: 20px; font-size: 1.1rem; line-height: 1.7; max-width: 470px; }
+    .hero-viewer-wrap { position: relative; justify-self: center; width: min(530px,100%); }
+    .header model-viewer { width: 100%; height: 520px; border-radius: 36px 14px 36px 14px; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--bg-warm) 100%); border: 1px solid var(--line); }
+    model-viewer::part(default-progress-bar) { display: none; }
+    .btn-154 { margin-top: 28px; display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 999px; background: var(--ink); color: var(--on-gold); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .btn-154 svg { width: 18px; height: 18px; }
+
+    /* Second Page */
+    .secondpage { width: 100%; position: relative; overflow: hidden; background: #EFE5D5; padding: 112px 6%; }
+    #fractalBgCanvas { position: absolute; inset: -12%; width: 124%; height: 124%; display: block; z-index: 0; filter: blur(18px); pointer-events: none; }
+    .spadjust { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; }
+    .sp-intro { text-align: center; margin-bottom: 64px; }
+    .scroll-header { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease-out, transform 0.55s ease-out; }
+    .scroll-header.is-visible { opacity: 1; transform: translateY(0); }
+    .spheader { color: #1E1510; font-size: clamp(2.3rem,4.5vw,3.8rem); font-weight: 700; line-height: 1.08; }
+    .sp-subtitle { color: var(--ink-muted); font-size: 1.05rem; margin-top: 12px; }
+    .sp-card { display: flex; align-items: center; justify-content: space-between; gap: 52px; background: rgba(255,250,238,0.86); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.72); border-radius: 32px; padding: 44px 52px; margin-bottom: 36px; }
+    .sp-card.reverse { flex-direction: row-reverse; }
+    .sp-content { flex: 1; }
+    .sptags { color: var(--ink); font-size: clamp(2.1rem,4vw,3.2rem); font-weight: 700; line-height: 1.06; margin-bottom: 14px; }
+    .spdes { color: var(--ink-muted); font-size: 1.06rem; line-height: 1.65; margin-bottom: 28px; max-width: 420px; }
+    .c1 { position: relative; flex: 1; height: 310px; border-radius: 24px; background: #E7DDD0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .c1 img { width: 78%; height: 120%; object-fit: cover; transform: scale(0.85); }
+    .cbutton { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; background: var(--ink); color: var(--on-gold); font-size: 0.92rem; font-weight: 700; }
+    .cbutton .arrow { width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+
+    /* Collection */
+    .collection { min-height: 80vh; width: 100%; background: var(--bg-sand); padding: 104px 6% 120px; }
+    .admin-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
+    .collection-main-title { color: var(--ink); font-size: clamp(3.2rem,6vw,5rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .admin-pill-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(44,34,30,0.18); background: rgba(255,255,255,0.78); color: var(--ink); font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .admin-pill-btn.gold { background: var(--gold); border-color: transparent; color: var(--ink); }
+
+    .collection-group { margin-top: 56px; scroll-margin-top: 110px; }
+    .collection-group-header { margin-bottom: 24px; }
+    .collection-group-title { font-size: clamp(1.8rem,3vw,2.4rem); font-weight: 700; color: var(--ink); }
+    .collection-subgroup { margin-top: 28px; scroll-margin-top: 110px; }
+    .collection-subgroup-title { font-size: 1.25rem; font-weight: 700; color: var(--gold-deep); margin-bottom: 14px; }
+    .collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 28px; }
+
+    .product-card { background: rgba(255,255,255,0.78); border: 1px solid rgba(44,34,30,0.08); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+    .product-img-wrap { position: relative; width: 100%; aspect-ratio: 4 / 5; background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, var(--bg-warm) 100%); overflow: hidden; }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .product-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .product-name { font-size: 1.22rem; font-weight: 700; color: var(--ink); }
+    .product-price { font-size: 0.98rem; font-weight: 700; color: var(--gold-deep); white-space: nowrap; }
+    .product-desc { font-size: 0.93rem; line-height: 1.55; color: var(--ink-muted); }
 
     /* Color swatches / pills on product cards */
-    .product-colors-wrap {
-      margin-top: 4px;
-    }
-
-    .product-colors-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .product-colors-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .product-colors-wrap { margin-top: 4px; }
+    .product-colors-label { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px; }
+    .product-colors-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .color-pill-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(44, 34, 30, 0.2);
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1.5px solid rgba(44,34,30,0.22);
+      background: rgba(255,255,255,0.92); color: var(--ink);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
-
-    .color-pill-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--gold-deep);
+    .color-swatch-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.22); flex-shrink: 0;
     }
+    .color-pill-btn.active { box-shadow: 0 0 0 2px var(--ink); }
 
-    .color-pill-btn.active {
-      background: var(--ink);
-      color: var(--gold);
-      border-color: var(--ink);
-    }
+    .product-card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px; }
+    .add-to-bag-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--ink); color: var(--on-gold); font-size: 22px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; margin-inline-start: auto; }
+    .product-edit-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(184,121,11,0.35); background: var(--gold-soft); color: var(--ink); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .product-delete-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(160,35,35,0.25); background: rgba(160,35,35,0.08); color: #8f1d1d; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
 
-    .product-card-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 10px;
-    }
-
-    .add-to-bag-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: none;
-      background: var(--ink);
-      color: var(--on-gold);
-      font-size: 22px;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      margin-inline-start: auto;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .add-to-bag-btn:hover {
-      background: var(--gold);
-      color: var(--ink);
-      transform: scale(1.1) rotate(90deg);
-    }
-
-    .product-edit-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(184, 121, 11, 0.35);
-      background: var(--gold-soft);
-      color: var(--ink);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .product-edit-btn:hover {
-      transform: translateY(-1px);
-      background: rgba(240, 176, 56, 0.28);
-    }
-
-    .product-delete-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(160, 35, 35, 0.25);
-      background: rgba(160, 35, 35, 0.08);
-      color: #8f1d1d;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .product-delete-btn:hover {
-      transform: translateY(-1px);
-      background: rgba(160, 35, 35, 0.16);
-    }
-
-    /* Admin per-color rows inside Add/Edit modal */
-    .color-variants-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
+    /* Admin per-color rows */
+    .color-variants-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
     .color-variant-row {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(44, 34, 30, 0.14);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .color-variant-top {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .color-variant-top input[type="text"] {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 10px;
-    }
-
-    .color-variant-remove {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(160, 35, 35, 0.25);
-      background: rgba(160, 35, 35, 0.08);
-      color: #8f1d1d;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .color-variant-remove:hover {
-      background: rgba(160, 35, 35, 0.16);
-    }
-
-    .color-variant-img-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .color-variant-img-inputs input {
-      padding: 8px 10px;
-      font-size: 0.84rem;
-      border-radius: 10px;
-    }
-
-    .color-variant-preview {
-      width: 100%;
-      height: 110px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: none;
-    }
-
-    .color-variant-preview.visible {
-      display: block;
-    }
-
-    .add-color-variant-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px dashed rgba(44, 34, 30, 0.35);
-      background: rgba(255, 255, 255, 0.6);
-      color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .add-color-variant-btn:hover {
-      background: var(--gold-soft);
-      border-color: var(--gold-deep);
-    }
-
-    /* Centered Floating Bag Box Modal */
-    .bag-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(25, 23, 24, 0.56);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 2100;
-    }
-
-    .bag-backdrop.open {
-      display: flex;
-    }
-
-    .bag-box {
-      width: min(640px, 100%);
-      max-height: 86vh;
-      background: linear-gradient(165deg, #FCF9F4 0%, var(--bg-cream) 55%, var(--bg-warm) 100%);
-      border: 1px solid rgba(44, 34, 30, 0.16);
-      border-radius: 32px;
-      padding: 28px 30px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 32px 85px rgba(25, 23, 24, 0.34);
-      animation: boxPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes boxPop {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .bag-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 16px;
-    }
-
-    .bag-header h3 {
-      font-size: 1.65rem;
-      font-weight: 700;
-      transition: color 0.2s ease;
-    }
-
-    .bag-header h3:hover {
-      color: var(--gold-deep);
-    }
-
-    .bag-close-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      font-size: 20px;
-      cursor: pointer;
-      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .bag-close-btn:hover {
-      transform: rotate(90deg) scale(1.06);
-      background: var(--ink);
-      color: var(--gold);
-      box-shadow: 0 8px 18px rgba(44, 34, 30, 0.16);
-    }
-
-    .bag-items {
-      flex: 1;
-      overflow-y: auto;
-      padding: 8px 0 18px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 12px;
-      align-content: start;
-    }
-
-    .bag-empty {
-      grid-column: 1 / -1;
-      color: var(--ink-muted);
-      font-size: 0.98rem;
-      text-align: center;
-      padding: 40px 10px;
-    }
-
-    .bag-item {
-      display: grid;
-      grid-template-columns: 58px 1fr auto;
-      gap: 12px;
-      align-items: center;
-      padding: 12px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(44, 34, 30, 0.08);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .bag-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(44, 34, 30, 0.08);
-    }
-
-    .bag-item img {
-      width: 58px;
-      height: 70px;
-      object-fit: cover;
-      border-radius: 14px;
-      background: var(--bg-warm);
-      transition: transform 0.3s ease;
-    }
-
-    .bag-item:hover img {
-      transform: scale(1.05);
-    }
-
-    .bag-item-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    .bag-item-color {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .bag-item-price {
-      font-size: 0.86rem;
-      color: var(--gold-deep);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .bag-qty-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .bag-qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .bag-qty-btn:hover {
-      transform: scale(1.1);
-      background: var(--ink);
-      color: var(--gold);
-    }
-
-    .bag-remove-btn {
-      border: none;
-      background: none;
-      color: #8f1d1d;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .bag-remove-btn:hover {
-      transform: scale(1.08);
-      opacity: 0.8;
-    }
-
-    /* Promo Code Box in Bag */
-    .bag-promo-box {
-      padding: 12px 0;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .bag-promo-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--ink);
-      transition: color 0.2s ease;
-    }
-
-    .bag-promo-label:hover {
-      color: var(--gold-deep);
-    }
-
-    .bag-promo-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .bag-promo-input {
-      flex: 1;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(44, 34, 30, 0.2);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--ink);
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .bag-promo-input:focus {
-      outline: none;
-      border-color: var(--gold-deep);
-      box-shadow: 0 0 0 3px rgba(240, 176, 56, 0.2);
-    }
-
-    .bag-promo-apply {
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: none;
-      background: var(--gold);
-      color: var(--ink);
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-    }
-
-    .bag-promo-apply:hover {
-      background: var(--ink);
-      color: var(--gold);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(44, 34, 30, 0.14);
-    }
-
-    .bag-promo-msg {
-      font-size: 0.82rem;
-      min-height: 1.1em;
-    }
-
-    .bag-promo-msg.error {
-      color: #9e1f1f;
-    }
-
-    .bag-promo-msg.success {
-      color: #1f6f43;
-      font-weight: 600;
-    }
-
-    .bag-footer {
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .bag-meta-row,
-    .bag-total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .bag-meta-row {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-    }
-
-    .bag-meta-row.discount {
-      color: #1f6f43;
-      font-weight: 700;
-    }
-
-    .bag-total-row {
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    .bag-checkout-btn {
-      width: 100%;
-      padding: 15px 20px;
-      border-radius: 999px;
-      border: none;
-      background: var(--ink);
-      color: var(--on-gold);
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .bag-checkout-btn:hover:not(:disabled) {
-      background: var(--gold);
-      color: var(--ink);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(44, 34, 30, 0.16);
-    }
-
-    .bag-checkout-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Payment / Order Links Modal */
-    .payment-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(25, 23, 24, 0.62);
-      backdrop-filter: blur(7px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 2300;
-    }
-
-    .payment-backdrop.open {
-      display: flex;
-    }
-
-    .payment-modal {
-      width: min(560px, 100%);
-      max-height: 92vh;
-      overflow-y: auto;
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 32px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
-      animation: boxPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .payment-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .payment-modal h3 {
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: var(--ink);
-      transition: color 0.2s ease;
-    }
-
-    .payment-modal h3:hover {
-      color: var(--gold-deep);
-    }
-
-    .payment-sub {
-      color: var(--ink-muted);
-      font-size: 0.94rem;
-      margin-top: 6px;
-      margin-bottom: 22px;
-      transition: color 0.2s ease, transform 0.25s ease;
-    }
-
-    .payment-sub:hover {
-      color: var(--ink);
-      transform: translateX(3px);
-    }
-
-    .payment-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 10px;
-    }
-
-    .payment-methods {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .pay-option {
-      text-align: start;
-      padding: 16px;
-      border-radius: 18px;
-      border: 1.5px solid var(--line);
-      background: var(--bg-cream);
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .pay-option:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-deep);
-      box-shadow: 0 8px 18px rgba(44, 34, 30, 0.08);
-    }
-
-    .pay-option.active {
-      border-color: var(--gold-deep);
-      background: var(--gold-soft);
-    }
-
-    .pay-option strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--ink);
-    }
-
-    .pay-option span {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
-
-    .payment-details-box {
-      padding: 20px;
-      border-radius: 20px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(184, 121, 11, 0.25);
-      margin-bottom: 20px;
-    }
-
-    .payment-details-box p {
-      font-size: 0.92rem;
-      line-height: 1.6;
-      color: var(--ink);
-    }
-
-    .payment-numbers {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .payment-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .pay-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .pay-link-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(25, 23, 24, 0.18);
-    }
-
-    .pay-link-btn.dark {
-      background: var(--ink);
-      color: var(--on-gold);
-    }
-
-    .pay-link-btn.whatsapp {
-      background: #1f6f43;
-      color: #FFFFFF;
-    }
-
-    .payment-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .payment-whatsapp-btn {
-      width: 100%;
-      padding: 16px 22px;
-      border-radius: 999px;
-      border: none;
-      background: #1f6f43;
-      color: #FFFFFF;
-      font-size: 1rem;
-      font-weight: 700;
-      text-decoration: none;
-      text-align: center;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .payment-whatsapp-btn:hover {
-      background: #175734;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(31, 111, 67, 0.28);
-    }
-
-    /* Admin Modals */
-    .admin-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(25, 23, 24, 0.52);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 2200;
-    }
-
-    .admin-modal-backdrop.open {
-      display: flex;
-    }
-
-    .admin-modal {
-      width: min(560px, 100%);
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--bg-cream);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 32px;
-    }
-
-    .admin-modal h3 {
-      font-size: 1.55rem;
-      margin-bottom: 6px;
-    }
-
-    .admin-modal p.modal-sub {
-      color: var(--ink-muted);
-      font-size: 0.94rem;
-      margin-bottom: 20px;
-    }
-
-    .admin-field {
-      margin-bottom: 16px;
-    }
-
-    .admin-field label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .admin-field input,
-    .admin-field textarea,
-    .admin-field select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(44, 34, 30, 0.18);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--ink);
-      font-size: 0.96rem;
-    }
-
-    .admin-field-hint {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-top: 5px;
-    }
-
-    .admin-preview {
-      width: 100%;
-      height: 170px;
-      border-radius: 16px;
-      object-fit: cover;
-      display: none;
-      margin-top: 10px;
-    }
-
-    .admin-preview.visible {
-      display: block;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .admin-error {
-      color: #9e1f1f;
-      font-size: 0.88rem;
-      margin-top: 6px;
-      min-height: 1.2em;
-    }
-
-    /* Footer */
-    .footer {
-      width: 100%;
-      background-color: var(--footer-bg);
-      color: var(--on-gold);
-      padding: 72px 6% 36px;
-      scroll-margin-top: 96px;
-    }
-
-    .footer-inner {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 32px;
-      padding-bottom: 56px;
-    }
-
-    .footer-logo img {
-      height: 74px;
-      width: auto;
-      display: block;
-      filter: brightness(0) invert(1);
-      transition: transform 0.25s ease;
-    }
-
-    .footer-logo:hover img {
-      transform: scale(1.05);
-    }
-
-    .footer-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .footer-nav a {
-      color: rgba(250, 247, 242, 0.88);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-      display: inline-block;
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-
-    .footer-nav a:hover {
-      color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    .footer-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding-top: 22px;
-      border-top: 1px solid var(--footer-line);
-      color: var(--footer-muted);
-      font-size: 14px;
-    }
-
-    .footer-credit {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      color: var(--footer-muted);
-      font-size: 14px;
-    }
-
-    .footer-credit a {
-      color: var(--on-gold);
-      text-decoration: none;
-      transition: color 0.2s ease, transform 0.2s ease;
-      display: inline-block;
-    }
-
-    .footer-credit a:hover {
-      color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    @media (max-width: 1040px) {
-      .nav-socials {
-        display: none;
-      }
-    }
-
+      border: 2px solid rgba(44,34,30,0.18);
+      border-radius: 16px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .color-variant-top { display: flex; gap: 8px; align-items: center; }
+    .color-variant-top input[type="text"] { flex: 1; padding: 9px 12px; border-radius: 10px; background: rgba(255,255,255,0.92); color: var(--ink); }
+    .color-picker-input {
+      width: 46px; height: 38px; padding: 2px; border-radius: 10px;
+      border: 1px solid rgba(44,34,30,0.25); background: #fff; cursor: pointer; flex-shrink: 0;
+    }
+    .color-variant-remove { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(160,35,35,0.25); background: rgba(255,255,255,0.9); color: #8f1d1d; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .color-variant-img-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .color-variant-img-inputs input { padding: 8px 10px; font-size: 0.84rem; border-radius: 10px; background: rgba(255,255,255,0.92); color: var(--ink); }
+    .color-variant-preview { width: 100%; height: 110px; object-fit: cover; border-radius: 10px; display: none; }
+    .color-variant-preview.visible { display: block; }
+    .add-color-variant-btn { padding: 8px 14px; border-radius: 999px; border: 1px dashed rgba(44,34,30,0.35); background: rgba(255,255,255,0.6); color: var(--ink); font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+
+    /* Bag & Payment Modals */
+    .bag-backdrop, .payment-backdrop, .admin-modal-backdrop { position: fixed; inset: 0; background: rgba(25,23,24,0.58); backdrop-filter: blur(7px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2100; }
+    .bag-backdrop.open, .payment-backdrop.open, .admin-modal-backdrop.open { display: flex; }
+    .bag-box { width: min(640px,100%); max-height: 86vh; background: var(--bg-cream); border-radius: 32px; padding: 28px 30px; display: flex; flex-direction: column; }
+    .bag-header, .payment-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; }
+    .bag-close-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 20px; cursor: pointer; }
+    .bag-items { flex: 1; overflow-y: auto; padding: 8px 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-content: start; }
+    .bag-empty { grid-column: 1 / -1; color: var(--ink-muted); text-align: center; padding: 40px 10px; }
+    .bag-item { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; padding: 12px; border-radius: 20px; background: rgba(255,255,255,0.85); }
+    .bag-item img { width: 58px; height: 70px; object-fit: cover; border-radius: 14px; }
+    .bag-item-title { font-weight: 700; font-size: 0.98rem; }
+    .bag-item-color { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
+    .bag-item-price { font-size: 0.86rem; color: var(--gold-deep); font-weight: 700; margin-top: 2px; }
+    .bag-qty-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .bag-qty-btn { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-weight: 700; cursor: pointer; }
+    .bag-remove-btn { border: none; background: none; color: #8f1d1d; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .bag-promo-box { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+    .bag-promo-row { display: flex; gap: 8px; }
+    .bag-promo-input { flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(44,34,30,0.2); text-transform: uppercase; }
+    .bag-promo-apply { padding: 10px 18px; border-radius: 999px; border: none; background: var(--gold); font-weight: 700; cursor: pointer; }
+    .bag-promo-msg { font-size: 0.82rem; min-height: 1.1em; }
+    .bag-promo-msg.error { color: #9e1f1f; }
+    .bag-promo-msg.success { color: #1f6f43; font-weight: 600; }
+    .bag-footer { padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+    .bag-meta-row, .bag-total-row { display: flex; justify-content: space-between; align-items: center; }
+    .bag-meta-row.discount { color: #1f6f43; font-weight: 700; }
+    .bag-total-row { font-size: 1.25rem; font-weight: 700; }
+    .bag-checkout-btn { width: 100%; padding: 15px 20px; border-radius: 999px; border: none; background: var(--ink); color: var(--on-gold); font-size: 0.98rem; font-weight: 700; cursor: pointer; }
+    .bag-checkout-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .payment-modal, .admin-modal { width: min(560px,100%); max-height: 90vh; overflow-y: auto; background: var(--bg-cream); border-radius: 28px; padding: 32px; }
+    .payment-modal { background: #fff; }
+    .payment-sub, .modal-sub { color: var(--ink-muted); font-size: 0.94rem; margin: 6px 0 20px; }
+    .payment-methods { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
+    .pay-option { text-align: start; padding: 16px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--bg-cream); cursor: pointer; }
+    .pay-option.active { border-color: var(--gold-deep); background: var(--gold-soft); }
+    .pay-option strong, .pay-option span { display: block; }
+    .pay-option span { font-size: 0.8rem; color: var(--ink-muted); margin-top: 3px; }
+    .payment-details-box { padding: 20px; border-radius: 20px; background: var(--gold-soft); margin-bottom: 20px; }
+    .payment-numbers { margin-top: 10px; font-size: 0.92rem; display: flex; flex-direction: column; gap: 4px; }
+    .payment-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .pay-link-btn { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-size: 0.88rem; font-weight: 700; }
+    .pay-link-btn.dark { background: var(--ink); color: var(--on-gold); }
+    .pay-link-btn.whatsapp, .payment-whatsapp-btn { background: #1f6f43; color: #fff; text-decoration: none; }
+    .payment-whatsapp-btn { width: 100%; padding: 16px 22px; border-radius: 999px; font-size: 1rem; font-weight: 700; display: inline-flex; justify-content: center; }
+
+    .admin-field { margin-bottom: 16px; }
+    .admin-field label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; }
+    .admin-field input, .admin-field textarea, .admin-field select { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(44,34,30,0.18); background: rgba(255,255,255,0.9); color: var(--ink); font-size: 0.96rem; }
+    .admin-field-hint { font-size: 0.78rem; color: var(--ink-muted); margin-top: 5px; }
+    .admin-preview { width: 100%; height: 170px; border-radius: 16px; object-fit: cover; display: none; margin-top: 10px; }
+    .admin-preview.visible { display: block; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    .admin-error { color: #9e1f1f; font-size: 0.88rem; margin-top: 6px; min-height: 1.2em; }
+
+    .footer { width: 100%; background: var(--footer-bg); color: var(--on-gold); padding: 72px 6% 36px; }
+    .footer-inner { width: 100%; max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-bottom: 56px; }
+    .footer-logo img { height: 74px; filter: brightness(0) invert(1); }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 28px; list-style: none; }
+    .footer-nav a { color: rgba(250,247,242,0.88); text-decoration: none; font-size: 15px; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 22px; border-top: 1px solid var(--footer-line); color: var(--footer-muted); font-size: 14px; }
+    .footer-credit { display: flex; gap: 10px; }
+    .footer-credit a { color: var(--on-gold); text-decoration: none; }
+
+    @media (max-width: 1040px) { .nav-socials { display: none; } }
     @media (max-width: 860px) {
-      nav {
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-        align-items: center;
-        border-radius: 999px;
-        padding: 8px 12px 8px 14px;
-        gap: 8px;
-      }
-
-      .nav-left {
-        gap: 0;
-        justify-self: start;
-      }
-
-      .brand-logo img {
-        height: 40px;
-      }
-
-      .nav-links-list {
-        display: none;
-      }
-
-      .nav-right {
-        justify-self: center;
-        gap: 8px;
-      }
-
-      .lang-circles {
-        gap: 4px;
-        padding: 3px;
-      }
-
-      .lang-circle-btn {
-        width: 30px;
-        height: 30px;
-        font-size: 13px;
-      }
-
-      .bag-nav-btn {
-        padding: 8px 12px;
-        font-size: 12px;
-        gap: 6px;
-      }
-
-      .burger-btn {
-        display: inline-flex;
-        justify-self: end;
-      }
-
-      .mobile-menu {
-        display: block;
-      }
-
-      .hero-inner {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .headp {
-        margin-inline: auto;
-      }
-
-      .header model-viewer {
-        height: 360px;
-      }
-
-      .sp-card,
-      .sp-card.reverse {
-        flex-direction: column;
-        padding: 30px;
-        gap: 24px;
-      }
-
-      .c1 {
-        width: 100%;
-        height: 240px;
-      }
-
-      .c1 img {
-        width: 100%;
-        height: 100%;
-        border-radius: 16px;
-      }
-
-      .payment-methods,
-      .color-variant-img-inputs {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-top,
-      .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      .nav-links-list { display: none; }
+      .burger-btn { display: inline-flex; }
+      .mobile-menu { display: block; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .sp-card, .sp-card.reverse { flex-direction: column; padding: 30px; }
+      .payment-methods, .color-variant-img-inputs { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1921,91 +255,39 @@
         <li><a href="#footer" data-i18n="navAbout">about</a></li>
       </ul>
     </div>
-
     <div class="nav-right">
       <ul class="nav-socials">
-        <li>
-          <a href="https://www.instagram.com/3een_qq?bqrl=b25mdDUzN2xuNXVn" target="_blank" rel="noreferrer" aria-label="Instagram">
-            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.tiktok.com/@3een.q?_r=1&_t=ZS-9CWm9Ua3Xij" target="_blank" rel="noreferrer" aria-label="TikTok">
-            <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.4-1.48Z"/></svg>
-          </a>
-        </li>
-        <li>
-          <a href="https://wa.me/201103380849" target="_blank" rel="noreferrer" aria-label="WhatsApp">
-            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.82 14.23c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.16 1.41Z"/></svg>
-          </a>
-        </li>
+        <li><a href="https://www.instagram.com/3een_qq?bqrl=b25mdDUzN2xuNXVn" target="_blank" rel="noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@3een.q?_r=1&_t=ZS-9CWm9Ua3Xij" target="_blank" rel="noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.4-1.48Z"/></svg></a></li>
+        <li><a href="https://wa.me/201103380849" target="_blank" rel="noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.82 14.23c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.16 1.41Z"/></svg></a></li>
       </ul>
       <div class="lang-circles" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-circle-btn active" data-lang="en" aria-label="English">E</button>
-        <button type="button" class="lang-circle-btn" data-lang="ar" aria-label="Arabic">ع</button>
+        <button type="button" class="lang-circle-btn active" data-lang="en">E</button>
+        <button type="button" class="lang-circle-btn" data-lang="ar">ع</button>
       </div>
-      <button type="button" class="bag-nav-btn" id="openBagBtn" aria-label="Open bag">
-        <span data-i18n="bag">Bag</span>
-        <span class="bag-count" id="bagCount">0</span>
-      </button>
+      <button type="button" class="bag-nav-btn" id="openBagBtn"><span data-i18n="bag">Bag</span><span class="bag-count" id="bagCount">0</span></button>
     </div>
-
-    <button type="button" class="burger-btn" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <button type="button" class="burger-btn" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
 
-  <!-- Mobile-Only Burger Menu -->
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <ul class="mobile-menu-links">
       <li><a href="#header" data-i18n="navHome">home</a></li>
       <li><a href="#collection" data-i18n="navCollection">collection</a></li>
       <li><a href="#footer" data-i18n="navAbout">about</a></li>
     </ul>
-    <div class="mobile-menu-socials">
-      <a href="https://www.instagram.com/3een_qq?bqrl=b25mdDUzN2xuNXVn" target="_blank" rel="noreferrer" aria-label="Instagram">
-        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@3een.q?_r=1&_t=ZS-9CWm9Ua3Xij" target="_blank" rel="noreferrer" aria-label="TikTok">
-        <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.4-1.48Z"/></svg>
-      </a>
-      <a href="https://wa.me/201103380849" target="_blank" rel="noreferrer" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.82 14.23c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.16 1.41Z"/></svg>
-      </a>
-    </div>
   </div>
 
   <section class="header" id="header">
     <div class="hero-inner">
       <div class="maintext">
         <p class="eyebrow" data-i18n="eyebrow">3een / Curated Goods</p>
-        <h1 class="headtext">
-          <span data-i18n="heroLine1">from</span> <br>
-          <span class="eye" data-i18n="heroEye">EYE</span>
-          <span data-i18n="heroTo">to</span>
-          <span class="eye" data-i18n="heroEye2">EYE</span>
-        </h1>
+        <h1 class="headtext"><span data-i18n="heroLine1">from</span> <br><span class="eye" data-i18n="heroEye">EYE</span> <span data-i18n="heroTo">to</span> <span class="eye" data-i18n="heroEye2">EYE</span></h1>
         <p class="headp" data-i18n="heroDesc">Everyday icons made to live with you — warm candles, crafted leather, and details worth keeping.</p>
-        <a href="#collection" class="btn-154">
-          <span data-i18n="exploreCta">Explore collection</span>
-          <svg xmlns="http://www.w3.org/2000/svg" fill="currentcolor" viewBox="0 0 24 24">
-            <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
-          </svg>
-        </a>
+        <a href="#collection" class="btn-154"><span data-i18n="exploreCta">Explore collection</span></a>
       </div>
-
       <div class="hero-viewer-wrap">
-        <model-viewer
-          src="candlejlb2.glb"
-          alt="3D Model"
-          camera-controls
-          camera-orbit="-45deg 65deg auto"
-          auto-rotate
-          shadow-intensity="0.7"
-          exposure="1">
-        </model-viewer>
+        <model-viewer src="candlejlb2.glb" alt="3D Model" camera-controls camera-orbit="-45deg 65deg auto" auto-rotate shadow-intensity="0.7" exposure="1"></model-viewer>
       </div>
     </div>
   </section>
@@ -2014,39 +296,24 @@
     <canvas id="fractalBgCanvas" aria-hidden="true"></canvas>
     <div class="spadjust">
       <div class="sp-intro scroll-header">
-        <h2 class="spheader">
-          <span data-i18n="spTitleA">More than just a glow,</span><br>
-          <span data-i18n="spTitleB">a whole atmosphere</span>
-        </h2>
+        <h2 class="spheader"><span data-i18n="spTitleA">More than just a glow,</span><br><span data-i18n="spTitleB">a whole atmosphere</span></h2>
         <p class="sp-subtitle" data-i18n="spSubtitle">Thoughtfully crafted essentials designed to elevate your everyday spaces.</p>
       </div>
-
       <div class="sp-card scroll-header">
         <div class="sp-content">
           <h3 class="sptags" data-i18n="candlesTitle">Candles</h3>
           <p class="spdes" data-i18n="candlesDesc">A curated variety of handcrafted scented wax candles, poured with care to fill your space with warmth.</p>
-          <a href="#candles-collection" class="cbutton" style="text-decoration:none;">
-            <span data-i18n="checkCandles">Check candles collection</span>
-            <div class="arrow"></div>
-          </a>
+          <a href="#candles-collection" class="cbutton" style="text-decoration:none;"><span data-i18n="checkCandles">Check candles collection</span><div class="arrow"></div></a>
         </div>
-        <div class="c1">
-          <img src="candleimg.png" alt="Candles">
-        </div>
+        <div class="c1"><img src="candleimg.png" alt="Candles"></div>
       </div>
-
       <div class="sp-card reverse scroll-header">
         <div class="sp-content">
           <h3 class="sptags" data-i18n="accTitle">Accessories</h3>
           <p class="spdes" data-i18n="accDesc">Minimalist accents and crafted details designed to pair effortlessly with your favorite scents and daily routine.</p>
-          <a href="#accessories-collection" class="cbutton" style="text-decoration:none;">
-            <span data-i18n="exploreAcc">Explore accessories</span>
-            <div class="arrow"></div>
-          </a>
+          <a href="#accessories-collection" class="cbutton" style="text-decoration:none;"><span data-i18n="exploreAcc">Explore accessories</span><div class="arrow"></div></a>
         </div>
-        <div class="c1">
-          <img src="wallet.png" alt="Accessories">
-        </div>
+        <div class="c1"><img src="wallet.png" alt="Accessories"></div>
       </div>
     </div>
   </section>
@@ -2059,106 +326,89 @@
           <h2 class="collection-main-title" data-i18n="collectionTitle">Collection</h2>
         </div>
         <div class="admin-actions">
-          <button type="button" class="admin-pill-btn gold" id="addProductBtn" style="display: none;" data-i18n="addProductBtn">+ Add Product</button>
-          <button type="button" class="admin-pill-btn" id="adminAuthBtn" style="display: none;" data-i18n="logoutBtn">Log Out</button>
+          <button type="button" class="admin-pill-btn gold" id="addProductBtn" style="display:none;" data-i18n="addProductBtn">+ Add Product</button>
+          <button type="button" class="admin-pill-btn" id="adminAuthBtn" style="display:none;" data-i18n="logoutBtn">Log Out</button>
         </div>
       </div>
 
       <div id="collectionError" class="admin-error"></div>
 
       <section class="collection-group" id="candles-collection">
-        <div class="collection-group-header">
-          <h3 class="collection-group-title" data-i18n="candlesTitle">Candles</h3>
-        </div>
+        <div class="collection-group-header"><h3 class="collection-group-title" data-i18n="candlesTitle">Candles</h3></div>
         <div class="collection-grid" id="candlesGrid"></div>
       </section>
 
       <section class="collection-group" id="accessories-collection">
-        <div class="collection-group-header">
-          <h3 class="collection-group-title" data-i18n="accTitle">Accessories</h3>
+        <div class="collection-group-header"><h3 class="collection-group-title" data-i18n="accTitle">Accessories</h3></div>
+
+        <div class="collection-subgroup" id="accessories-men">
+          <h4 class="collection-subgroup-title" data-i18n="accMenTitle">Men</h4>
+          <div class="collection-grid" id="accessoriesMenGrid"></div>
         </div>
-        <div class="collection-grid" id="accessoriesGrid"></div>
+
+        <div class="collection-subgroup" id="accessories-women">
+          <h4 class="collection-subgroup-title" data-i18n="accWomenTitle">Women</h4>
+          <div class="collection-grid" id="accessoriesWomenGrid"></div>
+        </div>
+
+        <div class="collection-subgroup" id="accessories-unisex" style="display:none;">
+          <h4 class="collection-subgroup-title" data-i18n="accUnisexTitle">Unisex / All</h4>
+          <div class="collection-grid" id="accessoriesUnisexGrid"></div>
+        </div>
       </section>
     </div>
   </section>
 
-  <!-- Centered Floating Bag Box Modal -->
+  <!-- Bag Modal -->
   <div class="bag-backdrop" id="bagDrawer" aria-hidden="true">
     <aside class="bag-box" aria-label="Shopping bag">
       <div class="bag-header">
         <h3 data-i18n="yourBag">Your bag</h3>
-        <button type="button" class="bag-close-btn" id="closeBagBtn" aria-label="Close bag">&times;</button>
+        <button type="button" class="bag-close-btn" id="closeBagBtn">&times;</button>
       </div>
       <div class="bag-items" id="bagItems"></div>
-
       <div class="bag-promo-box">
-        <label class="bag-promo-label" for="promoCodeInput" data-i18n="promoLabel">Promo code</label>
+        <label for="promoCodeInput" data-i18n="promoLabel">Promo code</label>
         <div class="bag-promo-row">
-          <input type="text" id="promoCodeInput" class="bag-promo-input" data-i18n-placeholder="promoPlaceholder" placeholder="Enter code">
+          <input type="text" id="promoCodeInput" class="bag-promo-input" placeholder="Enter code">
           <button type="button" id="applyPromoBtn" class="bag-promo-apply" data-i18n="promoApplyBtn">Apply</button>
         </div>
         <div class="bag-promo-msg" id="promoMsg"></div>
       </div>
-
       <div class="bag-footer">
-        <div class="bag-meta-row discount" id="bagDiscountRow" style="display: none;">
-          <span id="bagDiscountLabel" data-i18n="discountLabel">Discount</span>
-          <span id="bagDiscount">-EGP 0</span>
-        </div>
-        <div class="bag-meta-row">
-          <span data-i18n="shippingLabel">Shipping fee</span>
-          <span id="bagShipping">EGP 120</span>
-        </div>
-        <div class="bag-total-row">
-          <span data-i18n="totalLabel">Total</span>
-          <span id="bagTotal">EGP 0</span>
-        </div>
+        <div class="bag-meta-row discount" id="bagDiscountRow" style="display:none;"><span id="bagDiscountLabel">Discount</span><span id="bagDiscount">-EGP 0</span></div>
+        <div class="bag-meta-row"><span data-i18n="shippingLabel">Shipping fee</span><span id="bagShipping">EGP 120</span></div>
+        <div class="bag-total-row"><span data-i18n="totalLabel">Total</span><span id="bagTotal">EGP 0</span></div>
         <button type="button" class="bag-checkout-btn" id="bagCheckoutBtn" disabled data-i18n="continueToOrder">Continue to order</button>
       </div>
     </aside>
   </div>
 
-  <!-- Payment / Order Links Modal -->
+  <!-- Payment Modal -->
   <div class="payment-backdrop" id="paymentModal" aria-hidden="true">
-    <div class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentHeading">
+    <div class="payment-modal">
       <div class="payment-top">
-        <h3 id="paymentHeading" data-i18n="choosePayment">Choose your payment.</h3>
-        <button type="button" class="bag-close-btn" id="closePaymentBtn" aria-label="Close">&times;</button>
+        <h3 data-i18n="choosePayment">Choose your payment.</h3>
+        <button type="button" class="bag-close-btn" id="closePaymentBtn">&times;</button>
       </div>
       <p class="payment-sub" data-i18n="paymentSub">Your name, phone number, and full address will be sent once you open the order chat.</p>
-
-      <div class="payment-label" data-i18n="paymentMethod">Payment method</div>
       <div class="payment-methods">
-        <button type="button" class="pay-option active" data-pay="cash">
-          <strong data-i18n="payCash">Cash</strong>
-          <span data-i18n="payCashSub">Pay on delivery</span>
-        </button>
-        <button type="button" class="pay-option" data-pay="wallet">
-          <strong data-i18n="payWallet">Wallet</strong>
-          <span data-i18n="payWalletSub">Vodafone Cash</span>
-        </button>
-        <button type="button" class="pay-option" data-pay="instapay">
-          <strong data-i18n="payInsta">InstaPay</strong>
-          <span data-i18n="payInstaSub">Bank transfer</span>
-        </button>
+        <button type="button" class="pay-option active" data-pay="cash"><strong data-i18n="payCash">Cash</strong><span data-i18n="payCashSub">Pay on delivery</span></button>
+        <button type="button" class="pay-option" data-pay="wallet"><strong data-i18n="payWallet">Wallet</strong><span data-i18n="payWalletSub">Vodafone Cash</span></button>
+        <button type="button" class="pay-option" data-pay="instapay"><strong data-i18n="payInsta">InstaPay</strong><span data-i18n="payInstaSub">Bank transfer</span></button>
       </div>
-
       <div class="payment-details-box">
-        <p id="paymentInstruction" data-i18n="paymentNote">After payment, send your screenshot on WhatsApp or Instagram, then continue with your order details.</p>
+        <p data-i18n="paymentNote">After payment, send your screenshot on WhatsApp or Instagram, then continue with your order details.</p>
         <div class="payment-numbers">
-          <div><strong data-i18n="whatsappLabel">WhatsApp:</strong> 01103380849</div>
-          <div><strong data-i18n="instapayLabel">InstaPay:</strong> 01021293427</div>
+          <div><strong>WhatsApp:</strong> 01103380849</div>
+          <div><strong>InstaPay:</strong> 01021293427</div>
         </div>
         <div class="payment-links">
-          <a class="pay-link-btn whatsapp" id="whatsappOrderLink" href="https://wa.me/201103380849" target="_blank" rel="noreferrer" data-i18n="whatsappBtn">WhatsApp Chat ↗</a>
-          <a class="pay-link-btn dark" id="instapayLink" href="https://ipn.eg/" target="_blank" rel="noreferrer" data-i18n="instapayBtn">InstaPay (01021293427) ↗</a>
-          <a class="pay-link-btn dark" href="https://www.instagram.com/3een_qq?bqrl=b25mdDUzN2xuNXVn" target="_blank" rel="noreferrer" data-i18n="instagramBtn">Instagram ↗</a>
+          <a class="pay-link-btn whatsapp" id="whatsappOrderLink" href="https://wa.me/201103380849" target="_blank" rel="noreferrer">WhatsApp Chat ↗</a>
+          <a class="pay-link-btn dark" href="https://ipn.eg/" target="_blank" rel="noreferrer">InstaPay (01021293427) ↗</a>
         </div>
       </div>
-
-      <div class="payment-actions">
-        <a class="payment-whatsapp-btn" id="paymentWhatsappBtn" href="https://wa.me/201103380849" target="_blank" rel="noreferrer" data-i18n="whatsappBtn">WhatsApp Chat ↗</a>
-      </div>
+      <a class="payment-whatsapp-btn" id="paymentWhatsappBtn" href="https://wa.me/201103380849" target="_blank" rel="noreferrer">WhatsApp Chat ↗</a>
     </div>
   </div>
 
@@ -2168,18 +418,11 @@
       <h3 data-i18n="loginTitle">Owner Admin Login</h3>
       <p class="modal-sub" data-i18n="loginSub">Enter your Supabase owner email and password to manage products.</p>
       <form id="loginForm">
-        <div class="admin-field">
-          <label for="adminEmailInput" data-i18n="emailLabel">Owner Email</label>
-          <input type="email" id="adminEmailInput" required autocomplete="email" data-i18n-placeholder="emailPlaceholder" placeholder="owner@yourdomain.com">
-        </div>
-        <div class="admin-field">
-          <label for="adminPassInput" data-i18n="passwordLabel">Password</label>
-          <input type="password" id="adminPassInput" required autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="Enter password">
-          <div class="admin-error" id="loginError"></div>
-        </div>
+        <div class="admin-field"><label for="adminEmailInput">Owner Email</label><input type="email" id="adminEmailInput" required autocomplete="email"></div>
+        <div class="admin-field"><label for="adminPassInput">Password</label><input type="password" id="adminPassInput" required autocomplete="current-password"><div class="admin-error" id="loginError"></div></div>
         <div class="modal-footer">
-          <button type="button" class="admin-pill-btn" data-close="loginModal" data-i18n="cancelBtn">Cancel</button>
-          <button type="submit" class="admin-pill-btn gold" data-i18n="signInBtn">Sign In</button>
+          <button type="button" class="admin-pill-btn" data-close="loginModal">Cancel</button>
+          <button type="submit" class="admin-pill-btn gold">Sign In</button>
         </div>
       </form>
     </div>
@@ -2198,24 +441,20 @@
             <option value="accessories" data-i18n="accTitle">Accessories</option>
           </select>
         </div>
-        <div class="admin-field">
-          <label for="prodName" data-i18n="nameLabel">Product Name</label>
-          <input type="text" id="prodName" required data-i18n-placeholder="namePlaceholder" placeholder="e.g. Amber Glass Candle">
+        <div class="admin-field" id="prodGenderField" style="display:none;">
+          <label for="prodGender" data-i18n="genderLabel">Accessories Section</label>
+          <select id="prodGender">
+            <option value="men" data-i18n="accMenTitle">Men</option>
+            <option value="women" data-i18n="accWomenTitle">Women</option>
+            <option value="unisex" data-i18n="accUnisexTitle">Unisex / All</option>
+          </select>
         </div>
+        <div class="admin-field"><label for="prodName">Product Name</label><input type="text" id="prodName" required></div>
+        <div class="admin-field"><label for="prodPrice">Price</label><input type="text" id="prodPrice" required placeholder="e.g. EGP 650"></div>
+        <div class="admin-field"><label for="prodDesc">Description</label><textarea id="prodDesc" required></textarea></div>
+        <div class="admin-field"><label for="prodPhotoFile">Default Photo Upload</label><input type="file" id="prodPhotoFile" accept="image/*"></div>
         <div class="admin-field">
-          <label for="prodPrice" data-i18n="priceLabel">Price</label>
-          <input type="text" id="prodPrice" required data-i18n-placeholder="pricePlaceholder" placeholder="e.g. EGP 650">
-        </div>
-        <div class="admin-field">
-          <label for="prodDesc" data-i18n="descLabel">Description</label>
-          <textarea id="prodDesc" required data-i18n-placeholder="descPlaceholder" placeholder="Notes, materials, burn time, or dimensions..."></textarea>
-        </div>
-        <div class="admin-field">
-          <label for="prodPhotoFile" data-i18n="photoUploadLabel">Default Photo Upload</label>
-          <input type="file" id="prodPhotoFile" accept="image/*">
-        </div>
-        <div class="admin-field">
-          <label for="prodPhotoUrl" data-i18n="photoUrlLabel">Or Default Photo URL</label>
+          <label for="prodPhotoUrl">Or Default Photo URL</label>
           <input type="url" id="prodPhotoUrl" placeholder="https://...">
           <img id="prodPreview" class="admin-preview" alt="Preview">
         </div>
@@ -2223,11 +462,11 @@
           <label data-i18n="colorsLabel">Available Colors &amp; Images</label>
           <div id="colorVariantsList" class="color-variants-list"></div>
           <button type="button" class="add-color-variant-btn" id="addColorVariantBtn" data-i18n="addColorBtn">+ Add Color</button>
-          <p class="admin-field-hint" data-i18n="colorsHint">Add a color name and optionally upload a photo or paste a URL for that color.</p>
+          <p class="admin-field-hint" data-i18n="colorsHint">Pick a color swatch for the box, enter its name, and optionally upload/paste a photo.</p>
           <div class="admin-error" id="productError"></div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="admin-pill-btn" data-close="productModal" data-i18n="cancelBtn">Cancel</button>
+          <button type="button" class="admin-pill-btn" data-close="productModal">Cancel</button>
           <button type="submit" class="admin-pill-btn gold" id="productSubmitBtn" data-i18n="saveCollectionBtn">Save to Collection</button>
         </div>
       </form>
@@ -2242,19 +481,12 @@
           <li><a href="#header" data-i18n="navHome">home</a></li>
           <li><a href="#collection" data-i18n="navCollection">collection</a></li>
           <li><a href="#" id="footerBagLink" data-i18n="bag">Bag</a></li>
-          <li><a href="https://wa.me/201103380849" target="_blank" rel="noreferrer" data-i18n="whatsappBtn">WhatsApp Chat ↗</a></li>
-          <li><a href="https://www.instagram.com/3een_qq?bqrl=b25mdDUzN2xuNXVn" target="_blank" rel="noreferrer" data-i18n="instagramBtn">Instagram ↗</a></li>
-          <li><a href="https://www.tiktok.com/@3een.q?_r=1&_t=ZS-9CWm9Ua3Xij" target="_blank" rel="noreferrer" data-i18n="tiktokBtn">TikTok ↗</a></li>
         </ul>
       </div>
       <div class="footer-bottom">
-        <span data-i18n="copyright">© 2026 3een</span>
-        <div class="footer-credit">
-          <a href="https://www.instagram.com/ali_ali_ali_ali_ali120?evlk=MTlkajVuMGFtbDlscg==" target="_blank" rel="noreferrer" data-i18n="madeBy">Site made by Ali Mostafa ↗</a>
-          <span>·</span>
-          <a href="tel:01550151854">01550151854</a>
-        </div>
-        <span data-i18n="tagline">From eye to eye.</span>
+        <span>© 2026 3een</span>
+        <div class="footer-credit"><a href="tel:01550151854">01550151854</a></div>
+        <span>From eye to eye.</span>
       </div>
     </div>
   </footer>
@@ -2262,850 +494,338 @@
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-    // =========================================================================
-    // PROMO CODES (edit or add your codes and percentage discounts here)
-    // Example: 'WELCOME10': 10  --> 10% off (one-time use per browser/customer)
-    // =========================================================================
-    const PROMO_CODES = {
-      'WELCOME10': 10,
-      '3EEN15': 15,
-      // 'NEWCODE': 20,
-    };
+    const PROMO_CODES = { 'WELCOME10': 10, '3EEN15': 15 };
+    const CONTACT = { whatsapp: '201103380849', instapay: '01021293427' };
 
-    const CONTACT = {
-      whatsapp: '201103380849',
-      instapay: '01021293427',
-      instagram: 'https://www.instagram.com/3een_qq?bqrl=b25mdDUzN2xuNXVn',
-      tiktok: 'https://www.tiktok.com/@3een.q?_r=1&_t=ZS-9CWm9Ua3Xij'
-    };
-
-    // Animated Creamy Beige + Calm Gold Fractal Background (no white circles)
-    const fractalCanvas = document.getElementById('fractalBgCanvas');
-    if (fractalCanvas) {
-      const ctx = fractalCanvas.getContext('2d');
-      const w = 140;
-      const h = 90;
-      fractalCanvas.width = w;
-      fractalCanvas.height = h;
-      const imgData = ctx.createImageData(w, h);
-      const data = imgData.data;
-
-      let t = 0;
-      let animRunning = true;
-
-      const canvasObserver = new IntersectionObserver(
-        (entries) => {
-          animRunning = entries.some((e) => e.isIntersecting);
-        },
-        { threshold: 0.01 }
-      );
-      canvasObserver.observe(fractalCanvas);
-
-      function renderFractalFrame() {
-        if (animRunning) {
-          t += 0.014;
-          let idx = 0;
-
-          for (let y = 0; y < h; y++) {
-            const ny = y / h - 0.5;
-            for (let x = 0; x < w; x++) {
-              const nx = x / w - 0.5;
-
-              const v1 = Math.sin(nx * 4.4 + t);
-              const v2 = Math.cos(ny * 3.9 - t * 0.75);
-              const v3 = Math.sin((nx * 3.1 + ny * 3.5) + t * 0.55);
-              const v4 = Math.cos((nx * 2.4 - ny * 5.2) - t * 0.45);
-
-              let k = (v1 + v2 + v3 + v4) * 0.125 + 0.5;
-              k = Math.max(0, Math.min(1, k));
-              const blend = k * k * (3 - 2 * k);
-
-              const r = Math.round(229 + (247 - 229) * blend);
-              const g = Math.round(196 + (243 - 196) * blend);
-              const b = Math.round(118 + (236 - 118) * blend);
-
-              data[idx++] = r;
-              data[idx++] = g;
-              data[idx++] = b;
-              data[idx++] = 255;
-            }
-          }
-          ctx.putImageData(imgData, 0, 0);
-        }
-        requestAnimationFrame(renderFractalFrame);
-      }
-
-      renderFractalFrame();
-    }
-
-    // Mobile Burger Menu
-    const burgerBtn = document.getElementById('burgerBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    function setMobileMenu(open) {
-      burgerBtn.classList.toggle('open', open);
-      mobileMenu.classList.toggle('open', open);
-      burgerBtn.setAttribute('aria-expanded', String(open));
-      mobileMenu.setAttribute('aria-hidden', String(!open));
-    }
-
-    burgerBtn.addEventListener('click', () => {
-      setMobileMenu(!mobileMenu.classList.contains('open'));
-    });
-
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMobileMenu(false));
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!mobileMenu.contains(e.target) && !burgerBtn.contains(e.target)) {
-        setMobileMenu(false);
-      }
-    });
-
-    // Bilingual Egyptian Arabic / EN System
     const I18N = {
       en: {
-        navHome: 'home',
-        navAbout: 'about',
-        navCollection: 'collection',
-        bag: 'Bag',
-        eyebrow: '3een / Curated Goods',
-        heroLine1: 'from',
-        heroEye: 'EYE',
-        heroTo: 'to',
-        heroEye2: 'EYE',
+        navHome: 'home', navAbout: 'about', navCollection: 'collection', bag: 'Bag',
+        eyebrow: '3een / Curated Goods', heroLine1: 'from', heroEye: 'EYE', heroTo: 'to', heroEye2: 'EYE',
         heroDesc: 'Everyday icons made to live with you — warm candles, crafted leather, and details worth keeping.',
-        exploreCta: 'Explore collection',
-        spTitleA: 'More than just a glow,',
-        spTitleB: 'a whole atmosphere',
+        exploreCta: 'Explore collection', spTitleA: 'More than just a glow,', spTitleB: 'a whole atmosphere',
         spSubtitle: 'Thoughtfully crafted essentials designed to elevate your everyday spaces.',
-        candlesTitle: 'Candles',
-        candlesDesc: 'A curated variety of handcrafted scented wax candles, poured with care to fill your space with warmth.',
-        checkCandles: 'Check candles collection',
-        accTitle: 'Accessories',
+        candlesTitle: 'Candles', candlesDesc: 'A curated variety of handcrafted scented wax candles, poured with care to fill your space with warmth.',
+        checkCandles: 'Check candles collection', accTitle: 'Accessories',
+        accMenTitle: 'Men', accWomenTitle: 'Women', accUnisexTitle: 'Unisex / All', genderLabel: 'Accessories Section',
         accDesc: 'Minimalist accents and crafted details designed to pair effortlessly with your favorite scents and daily routine.',
-        exploreAcc: 'Explore accessories',
-        catalogEyebrow: 'Shop / Catalog',
-        collectionTitle: 'Collection',
-        addProductBtn: '+ Add Product',
-        logoutBtn: 'Log Out',
-        editBtn: 'Edit',
-        deleteBtn: 'Delete',
-        colorsLabel: 'Available Colors & Images',
-        addColorBtn: '+ Add Color',
-        colorNamePlaceholder: 'Color name (e.g. Ivory)',
-        colorUrlPlaceholder: 'Color photo URL (optional)',
-        colorsHint: 'Add a color name and optionally upload a photo or paste a URL for that color.',
-        colorLabel: 'Color',
-        selectColorLabel: 'Select color',
-        removeBtn: 'Remove',
-        yourBag: 'Your bag',
-        emptyBag: 'Your bag is empty. Add something you love.',
-        promoLabel: 'Promo code',
-        promoPlaceholder: 'Enter code',
-        promoApplyBtn: 'Apply',
-        promoInvalid: 'Invalid promo code.',
-        promoUsed: 'This promo code has already been used.',
-        promoApplied: 'applied',
-        discountLabel: 'Discount',
-        shippingLabel: 'Shipping fee',
-        totalLabel: 'Total',
-        continueToOrder: 'Continue to order',
-        choosePayment: 'Choose your payment.',
-        paymentSub: 'Your name, phone number, and full address will be sent once you open the order chat.',
-        paymentMethod: 'Payment method',
-        payCash: 'Cash',
-        payCashSub: 'Pay on delivery',
-        payWallet: 'Wallet',
-        payWalletSub: 'Vodafone Cash',
-        payInsta: 'InstaPay',
-        payInstaSub: 'Bank transfer',
+        exploreAcc: 'Explore accessories', catalogEyebrow: 'Shop / Catalog', collectionTitle: 'Collection',
+        addProductBtn: '+ Add Product', logoutBtn: 'Log Out', editBtn: 'Edit', deleteBtn: 'Delete',
+        colorsLabel: 'Available Colors & Images', addColorBtn: '+ Add Color',
+        colorNamePlaceholder: 'Color name (e.g. Ivory)', colorUrlPlaceholder: 'Color photo URL (optional)',
+        colorsHint: 'Pick a color swatch for the box, enter its name, and optionally upload/paste a photo.',
+        colorLabel: 'Color', selectColorLabel: 'Select color', removeBtn: 'Remove',
+        yourBag: 'Your bag', emptyBag: 'Your bag is empty. Add something you love.',
+        promoLabel: 'Promo code', promoApplyBtn: 'Apply', promoInvalid: 'Invalid promo code.',
+        promoUsed: 'This promo code has already been used.', promoApplied: 'applied',
+        shippingLabel: 'Shipping fee', totalLabel: 'Total', continueToOrder: 'Continue to order',
+        choosePayment: 'Choose your payment.', paymentSub: 'Your name, phone number, and full address will be sent once you open the order chat.',
+        payCash: 'Cash', payCashSub: 'Pay on delivery', payWallet: 'Wallet', payWalletSub: 'Vodafone Cash',
+        payInsta: 'InstaPay', payInstaSub: 'Bank transfer',
         paymentNote: 'After payment, send your screenshot on WhatsApp or Instagram, then continue with your order details.',
-        whatsappLabel: 'WhatsApp:',
-        instapayLabel: 'InstaPay:',
-        whatsappBtn: 'WhatsApp Chat ↗',
-        instapayBtn: 'InstaPay (01021293427) ↗',
-        instagramBtn: 'Instagram ↗',
-        tiktokBtn: 'TikTok ↗',
-        loginTitle: 'Owner Admin Login',
-        loginSub: 'Enter your Supabase owner email and password to manage products.',
-        emailLabel: 'Owner Email',
-        emailPlaceholder: 'owner@yourdomain.com',
-        passwordLabel: 'Password',
-        passwordPlaceholder: 'Enter password',
-        signInBtn: 'Sign In',
-        addModalTitle: 'Add Product',
-        editModalTitle: 'Edit Product',
+        categoryLabel: 'Product Type', addModalTitle: 'Add Product', editModalTitle: 'Edit Product',
         addModalSub: 'Upload a photo to Cloudinary or paste an image URL, then fill in the product details.',
-        categoryLabel: 'Product Type',
-        nameLabel: 'Product Name',
-        namePlaceholder: 'e.g. Amber Glass Candle',
-        priceLabel: 'Price',
-        pricePlaceholder: 'e.g. EGP 650',
-        descLabel: 'Description',
-        descPlaceholder: 'Notes, materials, burn time, or dimensions...',
-        photoUploadLabel: 'Default Photo Upload',
-        photoUrlLabel: 'Or Default Photo URL',
-        cancelBtn: 'Cancel',
-        saveCollectionBtn: 'Save to Collection',
-        updateCollectionBtn: 'Save Changes',
-        copyright: '© 2026 3een',
-        madeBy: 'Site made by Ali Mostafa ↗',
-        tagline: 'From eye to eye.'
+        saveCollectionBtn: 'Save to Collection', updateCollectionBtn: 'Save Changes',
+        uploadingPhotos: 'Uploading & compressing photos...', savingRecord: 'Saving to collection...'
       },
       ar: {
-        navHome: 'الرئيسية',
-        navAbout: 'من نحن',
-        navCollection: 'الكوليكشن',
-        bag: 'الشنطة',
-        eyebrow: 'عين / حاجات على ذوقك',
-        heroLine1: 'من',
-        heroEye: 'عين',
-        heroTo: 'لـ',
-        heroEye2: 'عين',
+        navHome: 'الرئيسية', navAbout: 'من نحن', navCollection: 'الكوليكشن', bag: 'الشنطة',
+        eyebrow: 'عين / حاجات على ذوقك', heroLine1: 'من', heroEye: 'عين', heroTo: 'لـ', heroEye2: 'عين',
         heroDesc: 'قطع يومية بتعيش معاك — شموع دافية، جلد متقن، وتفاصيل تفرق في المكان.',
-        exploreCta: 'شوف الكوليكشن',
-        spTitleA: 'مش مجرد نور،',
-        spTitleB: 'ده مود كامل',
+        exploreCta: 'شوف الكوليكشن', spTitleA: 'مش مجرد نور،', spTitleB: 'ده مود كامل',
         spSubtitle: 'حاجات معمولة بحب عشان تدي ركنك اليومي روح مختلفة.',
-        candlesTitle: 'شموع',
-        candlesDesc: 'شموع معطرة مصبوبة على إيدينا بريحة هادية تملى البيت دفء.',
-        checkCandles: 'شوف الشموع',
-        accTitle: 'إكسسوارات',
+        candlesTitle: 'شموع', candlesDesc: 'شموع معطرة مصبوبة على إيدينا بريحة هادية تملى البيت دفء.',
+        checkCandles: 'شوف الشموع', accTitle: 'إكسسوارات',
+        accMenTitle: 'رجالي', accWomenTitle: 'حريمي', accUnisexTitle: 'للجنسين', genderLabel: 'قسم الإكسسوارات',
         accDesc: 'تفاصيل بسيطة وشيك تليق على لبسك ومكتبك كل يوم.',
-        exploreAcc: 'شوف الإكسسوارات',
-        catalogEyebrow: 'المتجر',
-        collectionTitle: 'الكوليكشن',
-        addProductBtn: '+ ضيف منتج',
-        logoutBtn: 'خروج',
-        editBtn: 'تعديل',
-        deleteBtn: 'امسح',
-        colorsLabel: 'الألوان المتاحة وصورها',
-        addColorBtn: '+ ضيف لون',
-        colorNamePlaceholder: 'اسم اللون (مثال: عاجي)',
-        colorUrlPlaceholder: 'لينك صورة اللون (اختياري)',
-        colorsHint: 'اكتب اسم اللون وارفع صورته أو حط لينك الصورة.',
-        colorLabel: 'اللون',
-        selectColorLabel: 'اختار اللون',
-        removeBtn: 'شيل',
-        yourBag: 'شنطتك',
-        emptyBag: 'الشنطة فاضية دلوقتي.. اختار اللي عاجبك.',
-        promoLabel: 'كود الخصم',
-        promoPlaceholder: 'اكتب الكود',
-        promoApplyBtn: 'تطبيق',
-        promoInvalid: 'الكود ده مش صحيح.',
-        promoUsed: 'الكود ده استخدمته قبل كده.',
-        promoApplied: 'اتطبق بنجاح',
-        discountLabel: 'الخصم',
-        shippingLabel: 'الشحن',
-        totalLabel: 'الإجمالي',
-        continueToOrder: 'كمل الطلب',
-        choosePayment: 'اختار طريقة الدفع.',
-        paymentSub: 'هتبعت اسمك ورقمك وعنوانك كامل أول ما تفتح شات الطلب.',
-        paymentMethod: 'طريقة الدفع',
-        payCash: 'كاش',
-        payCashSub: 'الدفع عند الاستلام',
-        payWallet: 'محفظة',
-        payWalletSub: 'فودافون كاش',
-        payInsta: 'إنستاباي',
-        payInstaSub: 'تحويل بنكي',
+        exploreAcc: 'شوف الإكسسوارات', catalogEyebrow: 'المتجر', collectionTitle: 'الكوليكشن',
+        addProductBtn: '+ ضيف منتج', logoutBtn: 'خروج', editBtn: 'تعديل', deleteBtn: 'امسح',
+        colorsLabel: 'الألوان المتاحة وصورها', addColorBtn: '+ ضيف لون',
+        colorNamePlaceholder: 'اسم اللون (مثال: عاجي)', colorUrlPlaceholder: 'لينك صورة اللون (اختياري)',
+        colorsHint: 'اختار لون البوكس، اكتب اسمه، وارفع صورته أو حط لينك.',
+        colorLabel: 'اللون', selectColorLabel: 'اختار اللون', removeBtn: 'شيل',
+        yourBag: 'شنطتك', emptyBag: 'الشنطة فاضية دلوقتي.. اختار اللي عاجبك.',
+        promoLabel: 'كود الخصم', promoApplyBtn: 'تطبيق', promoInvalid: 'الكود ده مش صحيح.',
+        promoUsed: 'الكود ده استخدمته قبل كده.', promoApplied: 'اتطبق بنجاح',
+        shippingLabel: 'الشحن', totalLabel: 'الإجمالي', continueToOrder: 'كمل الطلب',
+        choosePayment: 'اختار طريقة الدفع.', paymentSub: 'هتبعت اسمك ورقمك وعنوانك كامل أول ما تفتح شات الطلب.',
+        payCash: 'كاش', payCashSub: 'الدفع عند الاستلام', payWallet: 'محفظة', payWalletSub: 'فودافون كاش',
+        payInsta: 'إنستاباي', payInstaSub: 'تحويل بنكي',
         paymentNote: 'بعد التحويل ابعت سكرين شوت على واتساب أو إنستجرام وكمل تفاصيل الأوردر.',
-        whatsappLabel: 'واتساب:',
-        instapayLabel: 'إنستاباي:',
-        whatsappBtn: 'شات واتساب ↗',
-        instapayBtn: 'إنستاباي (01021293427) ↗',
-        instagramBtn: 'إنستجرام ↗',
-        tiktokBtn: 'تيك توك ↗',
-        loginTitle: 'دخول الأدمن',
-        loginSub: 'اكتب إيميل الأدمن والباسورد عشان تتحكم في المنتجات.',
-        emailLabel: 'إيميل الأدمن',
-        emailPlaceholder: 'owner@yourdomain.com',
-        passwordLabel: 'الباسورد',
-        passwordPlaceholder: 'اكتب الباسورد',
-        signInBtn: 'دخول',
-        addModalTitle: 'إضافة منتج',
-        editModalTitle: 'تعديل المنتج',
+        categoryLabel: 'نوع المنتج', addModalTitle: 'إضافة منتج', editModalTitle: 'تعديل المنتج',
         addModalSub: 'ارفع صورة على Cloudinary أو حط لينك صورة، وبعدين اكتب تفاصيل المنتج.',
-        categoryLabel: 'نوع المنتج',
-        nameLabel: 'اسم المنتج',
-        namePlaceholder: 'مثال: شمعة عنبر',
-        priceLabel: 'السعر',
-        pricePlaceholder: 'مثال: EGP 650',
-        descLabel: 'الوصف',
-        descPlaceholder: 'الروايح، الخامات، مدة الاشتعال، أو المقاسات...',
-        photoUploadLabel: 'رفع الصورة الأساسية',
-        photoUrlLabel: 'أو لينك الصورة الأساسية',
-        cancelBtn: 'إلغاء',
-        saveCollectionBtn: 'احفظ في الكوليكشن',
-        updateCollectionBtn: 'حفظ التعديلات',
-        copyright: '© 2026 3een',
-        madeBy: 'تصميم وتطوير علي مصطفى ↗',
-        tagline: 'من عين لعين.'
+        saveCollectionBtn: 'احفظ في الكوليكشن', updateCollectionBtn: 'حفظ التعديلات',
+        uploadingPhotos: 'جاري ضغط ورفع الصور...', savingRecord: 'جاري الحفظ في الكوليكشن...'
       }
     };
 
     const LANG_KEY = 'fete_lang_v1';
     let currentLang = localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en';
 
-    function syncProductModalTexts() {
-      const titleEl = document.getElementById('productModalTitle');
-      const submitEl = document.getElementById('productSubmitBtn');
-      if (!titleEl || !submitEl) return;
-      if (editingProduct) {
-        titleEl.textContent = I18N[currentLang].editModalTitle;
-        submitEl.textContent = I18N[currentLang].updateCollectionBtn;
-      } else {
-        titleEl.textContent = I18N[currentLang].addModalTitle;
-        submitEl.textContent = I18N[currentLang].saveCollectionBtn;
-      }
+    // Color helpers
+    function isValidHex(v) { return /^#[0-9a-fA-F]{6}$/.test(String(v || '').trim()); }
+    function getContrastInk(hex) {
+      if (!isValidHex(hex)) return '#2C221E';
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? '#2C221E' : '#FAF7F2';
     }
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem(LANG_KEY, lang);
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-
-      document.querySelectorAll('.lang-circle-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.dataset.i18n;
-        if (I18N[lang][key]) el.textContent = I18N[lang][key];
-      });
-
-      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-        const key = el.dataset.i18nPlaceholder;
-        if (I18N[lang][key]) el.placeholder = I18N[lang][key];
-      });
-
-      syncProductModalTexts();
-      renderBag();
-      updateCheckoutLinks();
-      renderProducts();
-    }
-
-    document.querySelectorAll('.lang-circle-btn').forEach((btn) => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
-    });
-
-    // Model-viewer setup
-    const viewer = document.querySelector('model-viewer');
-    if (viewer) {
-      viewer.addEventListener('load', () => {
-        for (const mat of viewer.model.materials) {
-          if (mat.name === 'Material.008') {
-            mat.setAlphaMode('BLEND');
-            mat.pbrMetallicRoughness.setBaseColorFactor([1, 1, 1, 0.3]);
-            mat.pbrMetallicRoughness.setRoughnessFactor(0.3);
-            mat.pbrMetallicRoughness.setMetallicFactor(1);
-          }
-        }
-      });
-    }
-
-    const viewers = document.querySelectorAll('model-viewer');
-    const viewerObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.setAttribute('auto-rotate', '');
-          else entry.target.removeAttribute('auto-rotate');
-        });
-      },
-      { threshold: 0.05 }
-    );
-    viewers.forEach((v) => viewerObserver.observe(v));
-
-    // Reveal once so tall cards never bounce/glitch at a scroll boundary
-    const scrollHeaders = document.querySelectorAll('.scroll-header');
-    const headerObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            headerObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    scrollHeaders.forEach((el) => headerObserver.observe(el));
-
-    // Helpers for color variants (supports both string[] and { name, image_url }[])
     function parseColors(raw) {
       if (!raw) return [];
-      if (Array.isArray(raw)) {
-        return raw
-          .map((c) => {
-            if (typeof c === 'string') {
-              const name = c.trim();
-              return name ? { name, image_url: '' } : null;
-            }
-            if (c && typeof c === 'object') {
-              const name = String(c.name || c.color || '').trim();
-              const image_url = String(c.image_url || c.image || c.photo_url || '').trim();
-              return name ? { name, image_url } : null;
-            }
-            return null;
-          })
-          .filter(Boolean);
-      }
-      if (typeof raw === 'string') {
-        const trimmed = raw.trim();
-        if (!trimmed) return [];
-        try {
-          const parsed = JSON.parse(trimmed);
-          if (Array.isArray(parsed)) return parseColors(parsed);
-        } catch (_err) {
-          // Not JSON; fall back to comma-separated names
+      const arr = Array.isArray(raw) ? raw : (() => {
+        try { return JSON.parse(raw); } catch { return String(raw).split(/[,،]/).map((n) => ({ name: n.trim() })); }
+      })();
+      if (!Array.isArray(arr)) return [];
+      return arr.map((c) => {
+        if (typeof c === 'string') return c.trim() ? { name: c.trim(), hex: '#F0B038', image_url: '' } : null;
+        if (c && typeof c === 'object') {
+          const name = String(c.name || c.color || '').trim();
+          const hex = isValidHex(c.hex) ? c.hex : '#F0B038';
+          const image_url = String(c.image_url || c.image || c.photo_url || '').trim();
+          return name ? { name, hex, image_url } : null;
         }
-        return trimmed
-          .split(/[,،]/)
-          .map((c) => c.trim())
-          .filter(Boolean)
-          .map((name) => ({ name, image_url: '' }));
-      }
-      return [];
+        return null;
+      }).filter(Boolean);
     }
 
-    function getBagKey(productId, colorName) {
-      return `${productId}::${colorName || ''}`;
+    // Audience helper for accessories (uses description tag fallback if DB has no gender column)
+    function getAudience(item) {
+      if ((item.category || 'candles') !== 'accessories') return 'candles';
+      const raw = String(item.audience || item.gender || '').toLowerCase();
+      if (raw === 'men' || raw === 'women' || raw === 'unisex') return raw;
+      const match = String(item.description || '').match(/\[(men|women|unisex)\]/i);
+      return match ? match[1].toLowerCase() : 'unisex';
     }
+    function stripAudienceTag(desc) { return String(desc || '').replace(/\s*\[(men|women|unisex)\]\s*/gi, ' ').trim(); }
 
-    // Bag, Promo Codes & Payment Modal System
+    // Scroll reveal
+    const headerObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); headerObserver.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.scroll-header').forEach((el) => headerObserver.observe(el));
+
+    // Mobile menu
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burgerBtn.addEventListener('click', () => {
+      const open = !mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', open);
+      burgerBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Bag state
     const BAG_KEY = 'fete_bag_v1';
-    const APPLIED_PROMO_KEY = 'fete_applied_promo_v1';
-    const USED_PROMOS_KEY = 'fete_used_promos_v1';
     const SHIPPING_EGP = 120;
-
-    let bag = JSON.parse(localStorage.getItem(BAG_KEY) || '[]').map((item) => ({
-      ...item,
-      color: item.color || '',
-      key: item.key || getBagKey(item.id, item.color || '')
-    }));
-    let appliedPromo = JSON.parse(localStorage.getItem(APPLIED_PROMO_KEY) || 'null');
-    let usedPromos = JSON.parse(localStorage.getItem(USED_PROMOS_KEY) || '[]');
+    let bag = JSON.parse(localStorage.getItem(BAG_KEY) || '[]');
+    let appliedPromo = JSON.parse(localStorage.getItem('fete_applied_promo_v1') || 'null');
+    let usedPromos = JSON.parse(localStorage.getItem('fete_used_promos_v1') || '[]');
     let selectedPayment = 'cash';
     const selectedColorsByProduct = new Map();
 
     const bagDrawer = document.getElementById('bagDrawer');
-    const openBagBtn = document.getElementById('openBagBtn');
-    const closeBagBtn = document.getElementById('closeBagBtn');
-    const footerBagLink = document.getElementById('footerBagLink');
     const bagItemsEl = document.getElementById('bagItems');
     const bagCountEl = document.getElementById('bagCount');
-    const bagDiscountRow = document.getElementById('bagDiscountRow');
-    const bagDiscountLabel = document.getElementById('bagDiscountLabel');
-    const bagDiscountEl = document.getElementById('bagDiscount');
-    const bagShippingEl = document.getElementById('bagShipping');
     const bagTotalEl = document.getElementById('bagTotal');
     const bagCheckoutBtn = document.getElementById('bagCheckoutBtn');
-
-    const promoCodeInput = document.getElementById('promoCodeInput');
-    const applyPromoBtn = document.getElementById('applyPromoBtn');
-    const promoMsg = document.getElementById('promoMsg');
-
     const paymentModal = document.getElementById('paymentModal');
-    const closePaymentBtn = document.getElementById('closePaymentBtn');
-    const whatsappOrderLink = document.getElementById('whatsappOrderLink');
-    const paymentWhatsappBtn = document.getElementById('paymentWhatsappBtn');
 
-    function parsePrice(priceStr) {
-      const num = parseFloat(String(priceStr || '').replace(/[^0-9.]/g, ''));
-      return Number.isFinite(num) ? num : 0;
-    }
-
-    function saveBag() {
-      localStorage.setItem(BAG_KEY, JSON.stringify(bag));
-      renderBag();
-      updateCheckoutLinks();
-    }
-
-    function openBag() {
-      bagDrawer.classList.add('open');
-      bagDrawer.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeBag() {
-      bagDrawer.classList.remove('open');
-      bagDrawer.setAttribute('aria-hidden', 'true');
-    }
+    function parsePrice(s) { const n = parseFloat(String(s || '').replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : 0; }
+    function getBagKey(id, color) { return `${id}::${color || ''}`; }
+    function saveBag() { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); renderBag(); updateCheckoutLinks(); }
+    function openBag() { bagDrawer.classList.add('open'); }
+    function closeBag() { bagDrawer.classList.remove('open'); }
 
     function addToBag(item, chosenColorName = '') {
       const variants = parseColors(item.colors);
-      const selectedVariant =
-        variants.find((v) => v.name === chosenColorName) ||
-        variants[0] ||
-        null;
-      const color = selectedVariant ? selectedVariant.name : '';
-      const photo_url = (selectedVariant && selectedVariant.image_url) || item.photo_url || '';
+      const v = variants.find((c) => c.name === chosenColorName) || variants[0] || null;
+      const color = v ? v.name : '';
+      const photo_url = (v && v.image_url) || item.photo_url || '';
       const key = getBagKey(item.id, color);
-
-      const existing = bag.find((b) => (b.key || getBagKey(b.id, b.color || '')) === key);
-      if (existing) {
-        existing.qty += 1;
-        existing.photo_url = photo_url;
-      } else {
-        bag.push({
-          key,
-          id: item.id,
-          name: item.name,
-          price: item.price,
-          color,
-          photo_url,
-          qty: 1
-        });
-      }
-      saveBag();
-      openBag();
-    }
-
-    function formatBagItemText(i) {
-      const colorPart = i.color ? ` [${i.color}]` : '';
-      return `${i.qty}x ${i.name}${colorPart} (${i.price})`;
+      const existing = bag.find((b) => getBagKey(b.id, b.color || '') === key);
+      if (existing) { existing.qty += 1; existing.photo_url = photo_url; }
+      else bag.push({ key, id: item.id, name: item.name, price: item.price, color, photo_url, qty: 1 });
+      saveBag(); openBag();
     }
 
     function getOrderTotals() {
-      const subtotal = bag.reduce((sum, item) => sum + parsePrice(item.price) * item.qty, 0);
+      const subtotal = bag.reduce((s, i) => s + parsePrice(i.price) * i.qty, 0);
       const shipping = bag.length ? SHIPPING_EGP : 0;
-      const beforeDiscount = subtotal + shipping;
-      const discountPercent = appliedPromo && bag.length ? appliedPromo.percent : 0;
-      const discountAmount = Math.round((beforeDiscount * discountPercent) / 100);
-      const total = Math.max(0, beforeDiscount - discountAmount);
-      return { subtotal, shipping, discountPercent, discountAmount, total };
-    }
-
-    function setPromoMessage(text, type) {
-      promoMsg.textContent = text;
-      promoMsg.className = `bag-promo-msg${type ? ' ' + type : ''}`;
-    }
-
-    applyPromoBtn.addEventListener('click', () => {
-      const raw = promoCodeInput.value.trim().toUpperCase();
-      if (!raw) return;
-
-      const percent = PROMO_CODES[raw];
-      if (!percent) {
-        setPromoMessage(I18N[currentLang].promoInvalid, 'error');
-        return;
-      }
-
-      if (usedPromos.includes(raw)) {
-        setPromoMessage(I18N[currentLang].promoUsed, 'error');
-        return;
-      }
-
-      appliedPromo = { code: raw, percent };
-      localStorage.setItem(APPLIED_PROMO_KEY, JSON.stringify(appliedPromo));
-      setPromoMessage(`${raw} (-${percent}%) ${I18N[currentLang].promoApplied}`, 'success');
-      renderBag();
-      updateCheckoutLinks();
-    });
-
-    function markPromoUsed() {
-      if (appliedPromo && !usedPromos.includes(appliedPromo.code)) {
-        usedPromos.push(appliedPromo.code);
-        localStorage.setItem(USED_PROMOS_KEY, JSON.stringify(usedPromos));
-      }
-      appliedPromo = null;
-      localStorage.removeItem(APPLIED_PROMO_KEY);
-      promoCodeInput.value = '';
-      setPromoMessage('', '');
+      const pct = appliedPromo && bag.length ? appliedPromo.percent : 0;
+      const discount = Math.round(((subtotal + shipping) * pct) / 100);
+      return { subtotal, shipping, pct, discount, total: Math.max(0, subtotal + shipping - discount) };
     }
 
     function updateCheckoutLinks() {
-      const { discountPercent, discountAmount, total } = getOrderTotals();
-      const itemsText = bag.map(formatBagItemText).join(', ');
-      const promoLine = appliedPromo && discountAmount > 0
-        ? `\nPromo: ${appliedPromo.code} (-${discountPercent}%, -EGP ${discountAmount})`
-        : '';
-      const message = encodeURIComponent(
-        `New Order - 3een\nItems: ${itemsText}${promoLine}\nPayment: ${selectedPayment.toUpperCase()}\nInstaPay: ${CONTACT.instapay}\nTotal (incl. shipping): EGP ${total}`
-      );
-      const waHref = `https://wa.me/${CONTACT.whatsapp}?text=${message}`;
-      whatsappOrderLink.href = waHref;
-      if (paymentWhatsappBtn) {
-        paymentWhatsappBtn.href = waHref;
-        paymentWhatsappBtn.textContent = `${I18N[currentLang].whatsappBtn} — EGP ${total.toLocaleString()}`;
-      }
+      const { total } = getOrderTotals();
+      const itemsText = bag.map((i) => `${i.qty}x ${i.name}${i.color ? ` [${i.color}]` : ''} (${i.price})`).join(', ');
+      const msg = encodeURIComponent(`New Order - 3een\nItems: ${itemsText}\nPayment: ${selectedPayment.toUpperCase()}\nInstaPay: ${CONTACT.instapay}\nTotal: EGP ${total}`);
+      const href = `https://wa.me/${CONTACT.whatsapp}?text=${msg}`;
+      document.getElementById('whatsappOrderLink').href = href;
+      document.getElementById('paymentWhatsappBtn').href = href;
     }
 
     function renderBag() {
-      const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
-      bagCountEl.textContent = totalQty;
+      bagCountEl.textContent = bag.reduce((s, i) => s + i.qty, 0);
       bagCheckoutBtn.disabled = bag.length === 0;
-
-      const { shipping, discountPercent, discountAmount, total } = getOrderTotals();
-      if (appliedPromo && discountAmount > 0) {
-        bagDiscountRow.style.display = 'flex';
-        bagDiscountLabel.textContent = `${I18N[currentLang].discountLabel} (${appliedPromo.code} -${discountPercent}%)`;
-        bagDiscountEl.textContent = `-EGP ${discountAmount.toLocaleString()}`;
-      } else {
-        bagDiscountRow.style.display = 'none';
-      }
-
-      bagShippingEl.textContent = `EGP ${shipping}`;
+      const { total } = getOrderTotals();
       bagTotalEl.textContent = `EGP ${total.toLocaleString()}`;
-
-      bagItemsEl.innerHTML = '';
-      if (!bag.length) {
-        bagItemsEl.innerHTML = `<p class="bag-empty">${I18N[currentLang].emptyBag}</p>`;
-        return;
-      }
-
+      bagItemsEl.innerHTML = bag.length ? '' : `<p class="bag-empty">${I18N[currentLang].emptyBag}</p>`;
       bag.forEach((item) => {
-        const itemKey = item.key || getBagKey(item.id, item.color || '');
+        const key = getBagKey(item.id, item.color || '');
         const row = document.createElement('div');
         row.className = 'bag-item';
-
-        const img = document.createElement('img');
-        img.src = item.photo_url || '';
-        img.alt = item.name;
-
-        const info = document.createElement('div');
-        const title = document.createElement('div');
-        title.className = 'bag-item-title';
-        title.textContent = item.name;
-        info.appendChild(title);
-
-        if (item.color) {
-          const colorEl = document.createElement('div');
-          colorEl.className = 'bag-item-color';
-          colorEl.textContent = `${I18N[currentLang].colorLabel}: ${item.color}`;
-          info.appendChild(colorEl);
-        }
-
-        const price = document.createElement('div');
-        price.className = 'bag-item-price';
-        price.textContent = item.price;
-        info.appendChild(price);
-
-        const qtyRow = document.createElement('div');
-        qtyRow.className = 'bag-qty-row';
-
-        const minus = document.createElement('button');
-        minus.type = 'button';
-        minus.className = 'bag-qty-btn';
-        minus.textContent = '−';
-        minus.addEventListener('click', () => {
-          item.qty -= 1;
-          if (item.qty <= 0) {
-            bag = bag.filter((b) => (b.key || getBagKey(b.id, b.color || '')) !== itemKey);
-          }
-          saveBag();
-        });
-
-        const qty = document.createElement('span');
-        qty.textContent = item.qty;
-
-        const plus = document.createElement('button');
-        plus.type = 'button';
-        plus.className = 'bag-qty-btn';
-        plus.textContent = '+';
-        plus.addEventListener('click', () => {
-          item.qty += 1;
-          saveBag();
-        });
-
-        qtyRow.append(minus, qty, plus);
-        info.appendChild(qtyRow);
-
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.className = 'bag-remove-btn';
-        remove.textContent = I18N[currentLang].removeBtn;
-        remove.addEventListener('click', () => {
-          bag = bag.filter((b) => (b.key || getBagKey(b.id, b.color || '')) !== itemKey);
-          saveBag();
-        });
-
-        row.append(img, info, remove);
+        row.innerHTML = `<img src="${item.photo_url || ''}" alt="${item.name}"><div><div class="bag-item-title">${item.name}</div>${item.color ? `<div class="bag-item-color">${I18N[currentLang].colorLabel}: ${item.color}</div>` : ''}<div class="bag-item-price">${item.price}</div><div class="bag-qty-row"><button type="button" class="bag-qty-btn dec">−</button><span>${item.qty}</span><button type="button" class="bag-qty-btn inc">+</button></div></div><button type="button" class="bag-remove-btn">${I18N[currentLang].removeBtn}</button>`;
+        row.querySelector('.dec').onclick = () => { item.qty -= 1; if (item.qty <= 0) bag = bag.filter((b) => getBagKey(b.id, b.color || '') !== key); saveBag(); };
+        row.querySelector('.inc').onclick = () => { item.qty += 1; saveBag(); };
+        row.querySelector('.bag-remove-btn').onclick = () => { bag = bag.filter((b) => getBagKey(b.id, b.color || '') !== key); saveBag(); };
         bagItemsEl.appendChild(row);
       });
     }
 
-    document.querySelectorAll('.pay-option').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.pay-option').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedPayment = btn.dataset.pay;
-        updateCheckoutLinks();
-      });
-    });
+    document.getElementById('openBagBtn').onclick = openBag;
+    document.getElementById('closeBagBtn').onclick = closeBag;
+    document.getElementById('footerBagLink').onclick = (e) => { e.preventDefault(); openBag(); };
+    bagDrawer.onclick = (e) => { if (e.target === bagDrawer) closeBag(); };
+    bagCheckoutBtn.onclick = () => { updateCheckoutLinks(); paymentModal.classList.add('open'); };
+    document.getElementById('closePaymentBtn').onclick = () => paymentModal.classList.remove('open');
+    paymentModal.onclick = (e) => { if (e.target === paymentModal) paymentModal.classList.remove('open'); };
+    document.querySelectorAll('.pay-option').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.pay-option').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); selectedPayment = b.dataset.pay; updateCheckoutLinks();
+    }));
 
-    bagCheckoutBtn.addEventListener('click', () => {
-      if (!bag.length) return;
-      updateCheckoutLinks();
-      paymentModal.classList.add('open');
-      paymentModal.setAttribute('aria-hidden', 'false');
-    });
+    document.getElementById('applyPromoBtn').onclick = () => {
+      const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+      const msg = document.getElementById('promoMsg');
+      if (!PROMO_CODES[code]) { msg.textContent = I18N[currentLang].promoInvalid; msg.className = 'bag-promo-msg error'; return; }
+      if (usedPromos.includes(code)) { msg.textContent = I18N[currentLang].promoUsed; msg.className = 'bag-promo-msg error'; return; }
+      appliedPromo = { code, percent: PROMO_CODES[code] };
+      localStorage.setItem('fete_applied_promo_v1', JSON.stringify(appliedPromo));
+      msg.textContent = `${code} (-${appliedPromo.percent}%) ${I18N[currentLang].promoApplied}`;
+      msg.className = 'bag-promo-msg success';
+      renderBag(); updateCheckoutLinks();
+    };
 
-    function closePaymentModal() {
-      paymentModal.classList.remove('open');
-      paymentModal.setAttribute('aria-hidden', 'true');
-    }
-
-    closePaymentBtn.addEventListener('click', closePaymentModal);
-    paymentModal.addEventListener('click', (e) => {
-      if (e.target === paymentModal) closePaymentModal();
-    });
-
-    whatsappOrderLink.addEventListener('click', () => {
-      markPromoUsed();
-      renderBag();
-    });
-
-    if (paymentWhatsappBtn) {
-      paymentWhatsappBtn.addEventListener('click', () => {
-        markPromoUsed();
-        renderBag();
-      });
-    }
-
-    openBagBtn.addEventListener('click', openBag);
-    closeBagBtn.addEventListener('click', closeBag);
-    footerBagLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      openBag();
-    });
-    bagDrawer.addEventListener('click', (e) => {
-      if (e.target === bagDrawer) closeBag();
-    });
-
-    // Cloudinary Config
+    // Cloudinary + fast client-side compression
     const CLOUDINARY_CLOUD_NAME = 'hnax3vlu';
     const CLOUDINARY_UPLOAD_PRESET = 'products_unsigned';
 
-    async function uploadToCloudinary(file) {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+    async function compressImage(file, maxSide = 1400, quality = 0.82) {
+      if (!file || !file.type.startsWith('image/') || file.size < 600_000) return file;
+      try {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
+        canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', quality));
+        return blob ? new File([blob], file.name.replace(/\.\w+$/, '.jpg'), { type: 'image/jpeg' }) : file;
+      } catch {
+        return file;
+      }
+    }
 
-      const res = await fetch(
-        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-        { method: 'POST', body: formData }
-      );
+    async function uploadToCloudinary(file) {
+      const compressed = await compressImage(file);
+      const fd = new FormData();
+      fd.append('file', compressed);
+      fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, { method: 'POST', body: fd });
       const data = await res.json();
       if (!res.ok || !data.secure_url) throw new Error(data.error?.message || 'Cloudinary upload failed');
       return data.secure_url;
     }
 
-    // Supabase Config
+    // Supabase
     const SUPABASE_URL = 'https://muyyjqaroypooronwzsd.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_SOwjgXLgga-bARYb8Edu1A__KBWU1kN';
     const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     const candlesGrid = document.getElementById('candlesGrid');
-    const accessoriesGrid = document.getElementById('accessoriesGrid');
+    const accessoriesMenGrid = document.getElementById('accessoriesMenGrid');
+    const accessoriesWomenGrid = document.getElementById('accessoriesWomenGrid');
+    const accessoriesUnisexSection = document.getElementById('accessories-unisex');
+    const accessoriesUnisexGrid = document.getElementById('accessoriesUnisexGrid');
     const collectionError = document.getElementById('collectionError');
     const addProductBtn = document.getElementById('addProductBtn');
     const adminAuthBtn = document.getElementById('adminAuthBtn');
 
     const loginModal = document.getElementById('loginModal');
     const productModal = document.getElementById('productModal');
-    const loginForm = document.getElementById('loginForm');
     const productForm = document.getElementById('productForm');
     const prodCategory = document.getElementById('prodCategory');
-    const prodPhotoFile = document.getElementById('prodPhotoFile');
-    const prodPhotoUrl = document.getElementById('prodPhotoUrl');
-    const prodPreview = document.getElementById('prodPreview');
+    const prodGenderField = document.getElementById('prodGenderField');
+    const prodGender = document.getElementById('prodGender');
     const colorVariantsList = document.getElementById('colorVariantsList');
-    const addColorVariantBtn = document.getElementById('addColorVariantBtn');
 
     let currentSession = null;
     let cachedProducts = null;
     let editingProduct = null;
 
-    function addColorVariantRow(variant = { name: '', image_url: '' }) {
+    function toggleGenderField() {
+      prodGenderField.style.display = prodCategory.value === 'accessories' ? 'block' : 'none';
+    }
+    prodCategory.addEventListener('change', toggleGenderField);
+
+    function applyRowBoxColor(row, hex) {
+      const safeHex = isValidHex(hex) ? hex : '#F0B038';
+      row.dataset.hex = safeHex;
+      row.style.background = safeHex;
+      row.style.borderColor = safeHex;
+      const ink = getContrastInk(safeHex);
+      row.querySelector('.variant-remove').style.color = ink;
+    }
+
+    function addColorVariantRow(variant = { name: '', hex: '#F0B038', image_url: '' }) {
       const row = document.createElement('div');
       row.className = 'color-variant-row';
+      const initialHex = isValidHex(variant.hex) ? variant.hex : '#F0B038';
 
-      const top = document.createElement('div');
-      top.className = 'color-variant-top';
+      row.innerHTML = `
+        <div class="color-variant-top">
+          <input type="color" class="color-picker-input" value="${initialHex}" aria-label="Pick box color">
+          <input type="text" class="variant-name-input" placeholder="${I18N[currentLang].colorNamePlaceholder}" value="${variant.name || ''}">
+          <button type="button" class="color-variant-remove">${I18N[currentLang].removeBtn}</button>
+        </div>
+        <div class="color-variant-img-inputs">
+          <input type="file" accept="image/*" class="variant-file-input">
+          <input type="url" class="variant-url-input" placeholder="${I18N[currentLang].colorUrlPlaceholder}" value="${variant.image_url || ''}">
+        </div>
+        <img class="color-variant-preview ${variant.image_url ? 'visible' : ''}" src="${variant.image_url || ''}" alt="Color preview">
+      `;
 
-      const nameInput = document.createElement('input');
-      nameInput.type = 'text';
-      nameInput.className = 'variant-name-input';
-      nameInput.placeholder = I18N[currentLang].colorNamePlaceholder;
-      nameInput.value = variant.name || '';
+      const picker = row.querySelector('.color-picker-input');
+      const fileInput = row.querySelector('.variant-file-input');
+      const urlInput = row.querySelector('.variant-url-input');
+      const preview = row.querySelector('.color-variant-preview');
 
-      const removeBtn = document.createElement('button');
-      removeBtn.type = 'button';
-      removeBtn.className = 'color-variant-remove';
-      removeBtn.textContent = I18N[currentLang].removeBtn;
-      removeBtn.addEventListener('click', () => row.remove());
-
-      top.append(nameInput, removeBtn);
-
-      const imgInputs = document.createElement('div');
-      imgInputs.className = 'color-variant-img-inputs';
-
-      const fileInput = document.createElement('input');
-      fileInput.type = 'file';
-      fileInput.accept = 'image/*';
-      fileInput.className = 'variant-file-input';
-
-      const urlInput = document.createElement('input');
-      urlInput.type = 'url';
-      urlInput.className = 'variant-url-input';
-      urlInput.placeholder = I18N[currentLang].colorUrlPlaceholder;
-      urlInput.value = variant.image_url || '';
-
-      imgInputs.append(fileInput, urlInput);
-
-      const preview = document.createElement('img');
-      preview.className = 'color-variant-preview';
-      preview.alt = 'Color preview';
-      if (variant.image_url) {
-        preview.src = variant.image_url;
-        preview.classList.add('visible');
-      }
+      applyRowBoxColor(row, initialHex);
+      picker.addEventListener('input', () => applyRowBoxColor(row, picker.value));
+      row.querySelector('.variant-remove').onclick = () => row.remove();
 
       fileInput.addEventListener('change', () => {
-        const file = fileInput.files && fileInput.files[0];
-        if (!file) return;
-        preview.src = URL.createObjectURL(file);
+        const f = fileInput.files?.[0];
+        if (!f) return;
+        preview.src = URL.createObjectURL(f);
         preview.classList.add('visible');
       });
-
       urlInput.addEventListener('input', () => {
-        if (fileInput.files && fileInput.files[0]) return;
-        const url = urlInput.value.trim();
-        if (url) {
-          preview.src = url;
-          preview.classList.add('visible');
-        } else {
-          preview.classList.remove('visible');
-        }
+        if (fileInput.files?.[0]) return;
+        const u = urlInput.value.trim();
+        preview.src = u;
+        preview.classList.toggle('visible', Boolean(u));
       });
 
-      row.append(top, imgInputs, preview);
       colorVariantsList.appendChild(row);
     }
 
-    addColorVariantBtn.addEventListener('click', () => addColorVariantRow());
+    document.getElementById('addColorVariantBtn').onclick = () => addColorVariantRow();
 
-    function openModal(el) {
-      el.classList.add('open');
-      el.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeModal(el) {
-      el.classList.remove('open');
-      el.setAttribute('aria-hidden', 'true');
-    }
-
-    document.querySelectorAll('[data-close]').forEach((btn) => {
-      btn.addEventListener('click', () => closeModal(document.getElementById(btn.dataset.close)));
-    });
-
-    [loginModal, productModal].forEach((modal) => {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal(modal);
-      });
-    });
+    function openModal(el) { el.classList.add('open'); }
+    function closeModal(el) { el.classList.remove('open'); }
+    document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(document.getElementById(b.dataset.close))));
+    [loginModal, productModal].forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) closeModal(m); }));
 
     function syncUI() {
       const authed = Boolean(currentSession);
@@ -3114,30 +834,40 @@
       adminAuthBtn.textContent = I18N[currentLang].logoutBtn;
     }
 
+    addProductBtn.onclick = () => {
+      editingProduct = null;
+      productForm.reset();
+      colorVariantsList.innerHTML = '';
+      toggleGenderField();
+      document.getElementById('productModalTitle').textContent = I18N[currentLang].addModalTitle;
+      document.getElementById('productSubmitBtn').textContent = I18N[currentLang].saveCollectionBtn;
+      document.getElementById('prodPreview').classList.remove('visible');
+      document.getElementById('productError').textContent = '';
+      openModal(productModal);
+    };
+
     function openProductModalForEdit(item) {
       editingProduct = item;
       productForm.reset();
       colorVariantsList.innerHTML = '';
-      syncProductModalTexts();
+      document.getElementById('productModalTitle').textContent = I18N[currentLang].editModalTitle;
+      document.getElementById('productSubmitBtn').textContent = I18N[currentLang].updateCollectionBtn;
       document.getElementById('productError').textContent = '';
 
       prodCategory.value = item.category || 'candles';
+      toggleGenderField();
+      prodGender.value = getAudience(item) === 'candles' ? 'unisex' : getAudience(item);
+
       document.getElementById('prodName').value = item.name || '';
       document.getElementById('prodPrice').value = item.price || '';
-      document.getElementById('prodDesc').value = item.description || '';
-      prodPhotoUrl.value = item.photo_url || '';
+      document.getElementById('prodDesc').value = stripAudienceTag(item.description || '');
+      document.getElementById('prodPhotoUrl').value = item.photo_url || '';
 
-      if (item.photo_url) {
-        prodPreview.src = item.photo_url;
-        prodPreview.classList.add('visible');
-      } else {
-        prodPreview.src = '';
-        prodPreview.classList.remove('visible');
-      }
+      const prev = document.getElementById('prodPreview');
+      if (item.photo_url) { prev.src = item.photo_url; prev.classList.add('visible'); }
+      else prev.classList.remove('visible');
 
-      const existingColors = parseColors(item.colors);
-      existingColors.forEach((v) => addColorVariantRow(v));
-
+      parseColors(item.colors).forEach((v) => addColorVariantRow(v));
       openModal(productModal);
     }
 
@@ -3146,110 +876,70 @@
       card.className = 'product-card';
 
       const colors = parseColors(item.colors);
-      if (colors.length) {
-        const currentSelected = selectedColorsByProduct.get(item.id);
-        if (!currentSelected || !colors.some((c) => c.name === currentSelected)) {
-          selectedColorsByProduct.set(item.id, colors[0].name);
-        }
+      if (colors.length && !colors.some((c) => c.name === selectedColorsByProduct.get(item.id))) {
+        selectedColorsByProduct.set(item.id, colors[0].name);
       }
-
-      const activeColorName = selectedColorsByProduct.get(item.id) || '';
-      const activeVariant = colors.find((c) => c.name === activeColorName) || colors[0] || null;
-      const initialImgSrc = (activeVariant && activeVariant.image_url) || item.photo_url || '';
+      const activeVariant = colors.find((c) => c.name === selectedColorsByProduct.get(item.id)) || colors[0] || null;
+      const initialImg = (activeVariant && activeVariant.image_url) || item.photo_url || '';
 
       const imgWrap = document.createElement('div');
       imgWrap.className = 'product-img-wrap';
       const cardImg = document.createElement('img');
       cardImg.alt = item.name;
-      if (initialImgSrc) {
-        cardImg.src = initialImgSrc;
-        imgWrap.appendChild(cardImg);
-      }
+      if (initialImg) { cardImg.src = initialImg; imgWrap.appendChild(cardImg); }
 
       const body = document.createElement('div');
       body.className = 'product-body';
-
-      const top = document.createElement('div');
-      top.className = 'product-top';
-
-      const name = document.createElement('h3');
-      name.className = 'product-name';
-      name.textContent = item.name;
-
-      const price = document.createElement('span');
-      price.className = 'product-price';
-      price.textContent = item.price;
-
-      const desc = document.createElement('p');
-      desc.className = 'product-desc';
-      desc.textContent = item.description;
-
-      top.append(name, price);
-      body.append(top, desc);
+      body.innerHTML = `<div class="product-top"><h3 class="product-name">${item.name}</h3><span class="product-price">${item.price}</span></div><p class="product-desc">${stripAudienceTag(item.description)}</p>`;
 
       if (colors.length) {
-        const colorsWrap = document.createElement('div');
-        colorsWrap.className = 'product-colors-wrap';
+        const wrap = document.createElement('div');
+        wrap.className = 'product-colors-wrap';
+        wrap.innerHTML = `<div class="product-colors-label">${I18N[currentLang].selectColorLabel}</div>`;
+        const row = document.createElement('div');
+        row.className = 'product-colors-row';
 
-        const colorsLabel = document.createElement('div');
-        colorsLabel.className = 'product-colors-label';
-        colorsLabel.textContent = I18N[currentLang].selectColorLabel;
-
-        const colorsRow = document.createElement('div');
-        colorsRow.className = 'product-colors-row';
-
-        colors.forEach((variant) => {
+        colors.forEach((v) => {
           const pill = document.createElement('button');
           pill.type = 'button';
-          pill.className = 'color-pill-btn' + (selectedColorsByProduct.get(item.id) === variant.name ? ' active' : '');
-          pill.textContent = variant.name;
-          pill.addEventListener('click', () => {
-            selectedColorsByProduct.set(item.id, variant.name);
-            colorsRow.querySelectorAll('.color-pill-btn').forEach((b) => b.classList.remove('active'));
+          const isActive = selectedColorsByProduct.get(item.id) === v.name;
+          pill.className = 'color-pill-btn' + (isActive ? ' active' : '');
+          pill.style.background = v.hex;
+          pill.style.color = getContrastInk(v.hex);
+          pill.innerHTML = `<span class="color-swatch-dot" style="background:${v.hex}"></span><span>${v.name}</span>`;
+          pill.onclick = () => {
+            selectedColorsByProduct.set(item.id, v.name);
+            row.querySelectorAll('.color-pill-btn').forEach((b) => b.classList.remove('active'));
             pill.classList.add('active');
-
-            const nextSrc = variant.image_url || item.photo_url || '';
-            if (nextSrc) {
-              if (!imgWrap.contains(cardImg)) imgWrap.appendChild(cardImg);
-              cardImg.src = nextSrc;
-            }
-          });
-          colorsRow.appendChild(pill);
+            const nextSrc = v.image_url || item.photo_url || '';
+            if (nextSrc) { if (!imgWrap.contains(cardImg)) imgWrap.appendChild(cardImg); cardImg.src = nextSrc; }
+          };
+          row.appendChild(pill);
         });
-
-        colorsWrap.append(colorsLabel, colorsRow);
-        body.appendChild(colorsWrap);
+        wrap.appendChild(row);
+        body.appendChild(wrap);
       }
 
       const actions = document.createElement('div');
       actions.className = 'product-card-actions';
-
       if (authed) {
         const editBtn = document.createElement('button');
-        editBtn.type = 'button';
-        editBtn.className = 'product-edit-btn';
-        editBtn.textContent = I18N[currentLang].editBtn;
-        editBtn.addEventListener('click', () => openProductModalForEdit(item));
-        actions.appendChild(editBtn);
+        editBtn.type = 'button'; editBtn.className = 'product-edit-btn'; editBtn.textContent = I18N[currentLang].editBtn;
+        editBtn.onclick = () => openProductModalForEdit(item);
 
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'product-delete-btn';
-        del.textContent = I18N[currentLang].deleteBtn;
-        del.addEventListener('click', async () => {
-          const { error: delError } = await supabase.from('products').delete().eq('id', item.id);
-          if (delError) return alert(`Delete failed: ${delError.message}`);
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button'; delBtn.className = 'product-delete-btn'; delBtn.textContent = I18N[currentLang].deleteBtn;
+        delBtn.onclick = async () => {
+          const { error } = await supabase.from('products').delete().eq('id', item.id);
+          if (error) return alert(error.message);
           renderProducts(true);
-        });
-        actions.appendChild(del);
+        };
+        actions.append(editBtn, delBtn);
       }
 
       const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className = 'add-to-bag-btn';
-      addBtn.setAttribute('aria-label', `Add ${item.name} to bag`);
-      addBtn.textContent = '+';
-      addBtn.addEventListener('click', () => addToBag(item, selectedColorsByProduct.get(item.id) || ''));
+      addBtn.type = 'button'; addBtn.className = 'add-to-bag-btn'; addBtn.textContent = '+';
+      addBtn.onclick = () => addToBag(item, selectedColorsByProduct.get(item.id) || '');
       actions.appendChild(addBtn);
 
       body.appendChild(actions);
@@ -3258,245 +948,128 @@
     }
 
     function paintProducts(products) {
-      candlesGrid.innerHTML = '';
-      accessoriesGrid.innerHTML = '';
-
       const authed = Boolean(currentSession);
       const candles = (products || []).filter((p) => (p.category || 'candles') === 'candles');
       const accessories = (products || []).filter((p) => p.category === 'accessories');
+      const menAcc = accessories.filter((p) => getAudience(p) === 'men');
+      const womenAcc = accessories.filter((p) => getAudience(p) === 'women');
+      const unisexAcc = accessories.filter((p) => getAudience(p) === 'unisex');
 
-      if (!candles.length) candlesGrid.innerHTML = '<p class="sp-subtitle">—</p>';
-      else candles.forEach((item) => candlesGrid.appendChild(createProductCard(item, authed)));
+      const fill = (grid, list) => {
+        grid.innerHTML = list.length ? '' : '<p class="sp-subtitle">—</p>';
+        list.forEach((p) => grid.appendChild(createProductCard(p, authed)));
+      };
 
-      if (!accessories.length) accessoriesGrid.innerHTML = '<p class="sp-subtitle">—</p>';
-      else accessories.forEach((item) => accessoriesGrid.appendChild(createProductCard(item, authed)));
+      fill(candlesGrid, candles);
+      fill(accessoriesMenGrid, menAcc);
+      fill(accessoriesWomenGrid, womenAcc);
+      accessoriesUnisexSection.style.display = unisexAcc.length ? 'block' : 'none';
+      fill(accessoriesUnisexGrid, unisexAcc);
     }
 
     async function renderProducts(forceFetch = false) {
-      if (!forceFetch && cachedProducts) {
-        paintProducts(cachedProducts);
-        return;
-      }
-
+      if (!forceFetch && cachedProducts) { paintProducts(cachedProducts); return; }
       collectionError.textContent = '';
-      candlesGrid.innerHTML = '<p class="sp-subtitle">...</p>';
-      accessoriesGrid.innerHTML = '<p class="sp-subtitle">...</p>';
-
-      const { data: products, error } = await supabase
-        .from('products')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        candlesGrid.innerHTML = '';
-        accessoriesGrid.innerHTML = '';
-        collectionError.textContent = `Could not load products: ${error.message}`;
-        return;
-      }
-
-      cachedProducts = products || [];
+      const { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false });
+      if (error) { collectionError.textContent = `Could not load products: ${error.message}`; return; }
+      cachedProducts = data || [];
       paintProducts(cachedProducts);
     }
 
-    async function handleAuthClick(e) {
-      if (e) e.preventDefault();
-      if (currentSession) {
-        await supabase.auth.signOut();
-      } else {
-        document.getElementById('loginError').textContent = '';
-        loginForm.reset();
-        openModal(loginModal);
-      }
-    }
-
-    adminAuthBtn.addEventListener('click', handleAuthClick);
-
-    function checkAdminHash() {
-      if (window.location.hash === '#admin' && !currentSession) {
-        document.getElementById('loginError').textContent = '';
-        loginForm.reset();
-        openModal(loginModal);
-      }
-    }
-
-    window.addEventListener('hashchange', checkAdminHash);
-
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-        e.preventDefault();
-        handleAuthClick();
-      }
-    });
-
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('adminEmailInput').value.trim();
-      const password = document.getElementById('adminPassInput').value;
-      const errorBox = document.getElementById('loginError');
-      errorBox.textContent = '';
-
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        errorBox.textContent = error.message;
-        return;
-      }
-      closeModal(loginModal);
-    });
-
-    addProductBtn.addEventListener('click', () => {
-      editingProduct = null;
-      productForm.reset();
-      colorVariantsList.innerHTML = '';
-      syncProductModalTexts();
-      prodPreview.src = '';
-      prodPreview.classList.remove('visible');
-      document.getElementById('productError').textContent = '';
-      openModal(productModal);
-    });
-
-    prodPhotoFile.addEventListener('change', () => {
-      const file = prodPhotoFile.files && prodPhotoFile.files[0];
-      if (!file) return;
-      prodPreview.src = URL.createObjectURL(file);
-      prodPreview.classList.add('visible');
-    });
-
-    prodPhotoUrl.addEventListener('input', () => {
-      if (prodPhotoFile.files && prodPhotoFile.files[0]) return;
-      const url = prodPhotoUrl.value.trim();
-      if (url) {
-        prodPreview.src = url;
-        prodPreview.classList.add('visible');
-      } else {
-        prodPreview.classList.remove('visible');
-      }
-    });
-
+    // Parallel uploads + single-save lock
     productForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const errorBox = document.getElementById('productError');
-      errorBox.textContent = '';
+      const submitBtn = document.getElementById('productSubmitBtn');
+      submitBtn.disabled = true;
+      errorBox.textContent = I18N[currentLang].uploadingPhotos;
 
-      const category = prodCategory.value;
-      const name = document.getElementById('prodName').value.trim();
-      const price = document.getElementById('prodPrice').value.trim();
-      const description = document.getElementById('prodDesc').value.trim();
-      const file = prodPhotoFile.files && prodPhotoFile.files[0];
-      let photoUrl = prodPhotoUrl.value.trim() || (editingProduct ? editingProduct.photo_url : '');
+      try {
+        const category = prodCategory.value;
+        const audience = category === 'accessories' ? prodGender.value : 'candles';
+        const name = document.getElementById('prodName').value.trim();
+        const price = document.getElementById('prodPrice').value.trim();
+        const rawDesc = stripAudienceTag(document.getElementById('prodDesc').value.trim());
+        const description = category === 'accessories' ? `${rawDesc} [${audience}]`.trim() : rawDesc;
 
-      if (file) {
-        try {
-          photoUrl = await uploadToCloudinary(file);
-        } catch (err) {
-          errorBox.textContent = `Photo upload failed: ${err.message}`;
-          return;
-        }
-      }
+        const mainFile = document.getElementById('prodPhotoFile').files?.[0] || null;
+        let photoUrl = document.getElementById('prodPhotoUrl').value.trim() || (editingProduct ? editingProduct.photo_url : '');
 
-      const variantRows = Array.from(colorVariantsList.querySelectorAll('.color-variant-row'));
-      const colors = [];
-      for (const row of variantRows) {
-        const colorName = row.querySelector('.variant-name-input').value.trim();
-        if (!colorName) continue;
-        const colorFile = row.querySelector('.variant-file-input').files?.[0];
-        let colorImgUrl = row.querySelector('.variant-url-input').value.trim();
+        const rowEntries = Array.from(colorVariantsList.querySelectorAll('.color-variant-row'))
+          .map((row) => ({
+            name: row.querySelector('.variant-name-input').value.trim(),
+            hex: row.dataset.hex || row.querySelector('.color-picker-input').value || '#F0B038',
+            file: row.querySelector('.variant-file-input').files?.[0] || null,
+            url: row.querySelector('.variant-url-input').value.trim()
+          }))
+          .filter((r) => r.name);
 
-        if (colorFile) {
-          try {
-            colorImgUrl = await uploadToCloudinary(colorFile);
-          } catch (err) {
-            errorBox.textContent = `Color "${colorName}" photo upload failed: ${err.message}`;
-            return;
+        const uploadTasks = [];
+        if (mainFile) uploadTasks.push(uploadToCloudinary(mainFile).then((u) => { photoUrl = u; }));
+        rowEntries.forEach((entry) => {
+          if (entry.file) {
+            uploadTasks.push(uploadToCloudinary(entry.file).then((u) => { entry.url = u; }));
           }
-        }
-        colors.push({ name: colorName, image_url: colorImgUrl });
-      }
+        });
+        if (uploadTasks.length) await Promise.all(uploadTasks);
 
-      if (!photoUrl) {
-        const firstColorWithImg = colors.find((c) => c.image_url);
-        if (firstColorWithImg) photoUrl = firstColorWithImg.image_url;
-      }
-
-      if (!photoUrl) {
-        errorBox.textContent = currentLang === 'ar'
-          ? 'ارفع صورة أو حط لينك صورة الأول.'
-          : 'Please upload a photo or enter a photo URL.';
-        return;
-      }
-
-      const payload = { category, name, price, description, colors, photo_url: photoUrl };
-
-      if (editingProduct) {
-        const { error: updateError } = await supabase
-          .from('products')
-          .update(payload)
-          .eq('id', editingProduct.id);
-        if (updateError) {
-          errorBox.textContent = `Update failed: ${updateError.message}`;
+        const colors = rowEntries.map(({ name: n, hex, url }) => ({ name: n, hex, image_url: url }));
+        if (!photoUrl) photoUrl = colors.find((c) => c.image_url)?.image_url || '';
+        if (!photoUrl) {
+          errorBox.textContent = currentLang === 'ar' ? 'ارفع صورة أو حط لينك صورة الأول.' : 'Please upload a photo or enter a photo URL.';
           return;
         }
-      } else {
-        const { error: insertError } = await supabase
-          .from('products')
-          .insert([payload]);
-        if (insertError) {
-          errorBox.textContent = `Save failed: ${insertError.message}`;
-          return;
-        }
+
+        errorBox.textContent = I18N[currentLang].savingRecord;
+        const payload = { category, name, price, description, colors, photo_url: photoUrl };
+
+        const { error } = editingProduct
+          ? await supabase.from('products').update(payload).eq('id', editingProduct.id)
+          : await supabase.from('products').insert([payload]);
+
+        if (error) { errorBox.textContent = `Save failed: ${error.message}`; return; }
+
+        editingProduct = null;
+        closeModal(productModal);
+        await renderProducts(true);
+      } catch (err) {
+        errorBox.textContent = `Error: ${err?.message || err}`;
+      } finally {
+        submitBtn.disabled = false;
       }
-
-      editingProduct = null;
-      closeModal(productModal);
-      renderProducts(true);
     });
 
-    supabase.auth.onAuthStateChange((_event, session) => {
-      currentSession = session;
-      syncUI();
-      renderProducts();
+    // Auth
+    adminAuthBtn.onclick = async () => { if (currentSession) await supabase.auth.signOut(); };
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('adminEmailInput').value.trim(),
+        password: document.getElementById('adminPassInput').value
+      });
+      if (error) { document.getElementById('loginError').textContent = error.message; return; }
+      closeModal(loginModal);
     });
+    if (window.location.hash === '#admin') openModal(loginModal);
+    window.addEventListener('hashchange', () => { if (window.location.hash === '#admin' && !currentSession) openModal(loginModal); });
 
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('.lang-circle-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+      document.querySelectorAll('[data-i18n]').forEach((el) => { if (I18N[lang][el.dataset.i18n]) el.textContent = I18N[lang][el.dataset.i18n]; });
+      renderBag(); updateCheckoutLinks(); paintProducts(cachedProducts || []);
+    }
+    document.querySelectorAll('.lang-circle-btn').forEach((b) => b.addEventListener('click', () => applyLanguage(b.dataset.lang)));
+
+    supabase.auth.onAuthStateChange((_ev, session) => { currentSession = session; syncUI(); paintProducts(cachedProducts || []); });
     const { data: initial } = await supabase.auth.getSession();
     currentSession = initial.session;
     syncUI();
     applyLanguage(currentLang);
-    renderProducts(true);
-    checkAdminHash();
-    const submitBtn = document.getElementById('productSubmitBtn');
-    submitBtn.disabled = true;
-    errorBox.textContent = currentLang === 'ar' ? 'جاري رفع الصور...' : 'Uploading photos...';
-    
-    try {
-    const uploadTasks = [];
-    if (file) {
-      uploadTasks.push(
-        compressImage(file).then((f) => uploadToCloudinary(f)).then((url) => { photoUrl = url; })
-      );
-    }
-  
-    const rowEntries = variantRows
-      .map((row) => ({
-        name: row.querySelector('.variant-name-input').value.trim(),
-        file: row.querySelector('.variant-file-input').files?.[0] || null,
-        url: row.querySelector('.variant-url-input').value.trim()
-      }))
-      .filter((entry) => entry.name);
-  
-    const colorResults = await Promise.all([
-      ...uploadTasks,
-      ...rowEntries.map(async (entry) => {
-        const finalUrl = entry.file
-          ? await uploadToCloudinary(await compressImage(entry.file))
-          : entry.url;
-        return { name: entry.name, image_url: finalUrl };
-      })
-    ]);
-  
-    const colors = colorResults.slice(uploadTasks.length);
-    // ...same photoUrl fallback + supabase insert/update...
-  } finally {
-    submitBtn.disabled = false;
-  }
+    await renderProducts(true);
   </script>
 </body>
 </html>
