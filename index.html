@@ -2350,6 +2350,15 @@
           <label for="prodPhotoUrl" data-i18n="photoUrlLabel">Or Photo URL</label>
           <input type="url" id="prodPhotoUrl" placeholder="https://...">
           <img id="prodPreview" class="admin-preview" alt="Preview">
+        </div>
+        <div class="admin-field">
+          <label for="prodPhoto2File" data-i18n="photo2UploadLabel">Second Image Upload (optional)</label>
+          <input type="file" id="prodPhoto2File" accept="image/*">
+        </div>
+        <div class="admin-field">
+          <label for="prodPhoto2Url" data-i18n="photo2UrlLabel">Or Second Image URL (optional)</label>
+          <input type="url" id="prodPhoto2Url" placeholder="https://...">
+          <img id="prodPreview2" class="admin-preview" alt="Second Preview">
           <div class="admin-error" id="productError"></div>
           <div class="upload-status-msg" id="uploadStatusMsg" role="status" aria-live="polite">
             <span class="upload-spinner" aria-hidden="true"></span>
@@ -2397,9 +2406,7 @@
     // Example: 'WELCOME10': 10  --> 10% off (one-time use per browser/customer)
     // =========================================================================
     const PROMO_CODES = {
-      '3EEN27': 10,
-      'ALIMOSTAFA': 100,
-      // 'NEWCODE': 20,
+      '3EEN27': 27,
     };
 
     const TALLY_FORM_URL = 'https://tally.so/r/RWL1Yl';
@@ -2587,6 +2594,8 @@
         descPlaceholder: 'Notes, materials, burn time, or dimensions...',
         photoUploadLabel: 'Photo Upload',
         photoUrlLabel: 'Or Photo URL',
+        photo2UploadLabel: 'Second Image Upload (optional)',
+        photo2UrlLabel: 'Or Second Image URL (optional)',
         cancelBtn: 'Cancel',
         saveCollectionBtn: 'Save to Collection',
         updateCollectionBtn: 'Save Changes',
@@ -2684,6 +2693,8 @@
         descPlaceholder: 'الروايح، الخامات، مدة الاشتعال، أو المقاسات...',
         photoUploadLabel: 'رفع صورة',
         photoUrlLabel: 'أو لينك الصورة',
+        photo2UploadLabel: 'رفع صورة ثانية (اختياري)',
+        photo2UrlLabel: 'أو لينك الصورة الثانية (اختياري)',
         cancelBtn: 'إلغاء',
         saveCollectionBtn: 'احفظ في الكوليكشن',
         updateCollectionBtn: 'حفظ التعديلات',
@@ -2958,21 +2969,22 @@
     }
 
     applyPromoBtn.addEventListener('click', () => {
-      const raw = promoCodeInput.value.trim().toUpperCase();
-      if (!raw) return;
+      const rawInput = promoCodeInput.value.trim();
+      if (!rawInput) return;
+      const normalized = rawInput.replace(/een/gi, 'EEN').toUpperCase();
 
-      const percent = PROMO_CODES[raw];
+      const percent = PROMO_CODES[normalized];
       if (!percent) {
         setPromoMessage(I18N[currentLang].promoInvalid, 'error');
         return;
       }
 
-      if (usedPromos.includes(raw)) {
+      if (usedPromos.includes(normalized)) {
         setPromoMessage(I18N[currentLang].promoUsed, 'error');
         return;
       }
 
-      appliedPromo = { code: raw, percent };
+      appliedPromo = { code: normalized, percent };
       localStorage.setItem(APPLIED_PROMO_KEY, JSON.stringify(appliedPromo));
       setPromoMessage(`${raw} (-${percent}%) ${I18N[currentLang].promoApplied}`, 'success');
       renderBag();
@@ -3339,6 +3351,9 @@
     const prodPhotoFile = document.getElementById('prodPhotoFile');
     const prodPhotoUrl = document.getElementById('prodPhotoUrl');
     const prodPreview = document.getElementById('prodPreview');
+    const prodPhoto2File = document.getElementById('prodPhoto2File');
+    const prodPhoto2Url = document.getElementById('prodPhoto2Url');
+    const prodPreview2 = document.getElementById('prodPreview2');
 
     let currentSession = null;
     let cachedProducts = null;
@@ -3384,6 +3399,7 @@
       colorVariantsList.innerHTML = '';
       parseColors(item.colors).forEach((c) => addColorVariantRow(c));
       prodPhotoUrl.value = item.photo_url || '';
+      prodPhoto2Url.value = item.photo_url_2 || '';
 
       if (item.photo_url) {
         prodPreview.src = item.photo_url;
@@ -3391,6 +3407,14 @@
       } else {
         prodPreview.src = '';
         prodPreview.classList.remove('visible');
+      }
+
+      if (item.photo_url_2) {
+        prodPreview2.src = item.photo_url_2;
+        prodPreview2.classList.add('visible');
+      } else {
+        prodPreview2.src = '';
+        prodPreview2.classList.remove('visible');
       }
 
       openModal(productModal);
@@ -3404,9 +3428,22 @@
       imgWrap.className = 'product-img-wrap';
       const img = document.createElement('img');
       img.alt = item.name;
-      if (item.photo_url) {
-        img.src = item.photo_url;
+      let activeBasePhoto = item.photo_url || '';
+      if (activeBasePhoto) {
+        img.src = activeBasePhoto;
         imgWrap.appendChild(img);
+      }
+      if (item.photo_url && item.photo_url_2) {
+        let showSecondary = false;
+        setInterval(() => {
+          if (selectedColorsByProduct.has(item.id)) {
+            const colors = parseColors(item.colors);
+            const sel = colors.find((c) => c.name === selectedColorsByProduct.get(item.id));
+            if (sel && sel.image) return;
+          }
+          showSecondary = !showSecondary;
+          img.src = showSecondary ? item.photo_url_2 : item.photo_url;
+        }, 10000);
       }
 
       const body = document.createElement('div');
@@ -3628,6 +3665,8 @@
       syncProductModalTexts();
       prodPreview.src = '';
       prodPreview.classList.remove('visible');
+      prodPreview2.src = '';
+      prodPreview2.classList.remove('visible');
       document.getElementById('productError').textContent = '';
       openModal(productModal);
     });
@@ -3650,6 +3689,24 @@
       }
     });
 
+    prodPhoto2File.addEventListener('change', () => {
+      const file = prodPhoto2File.files && prodPhoto2File.files[0];
+      if (!file) return;
+      prodPreview2.src = URL.createObjectURL(file);
+      prodPreview2.classList.add('visible');
+    });
+
+    prodPhoto2Url.addEventListener('input', () => {
+      if (prodPhoto2File.files && prodPhoto2File.files[0]) return;
+      const url = prodPhoto2Url.value.trim();
+      if (url) {
+        prodPreview2.src = url;
+        prodPreview2.classList.add('visible');
+      } else {
+        prodPreview2.classList.remove('visible');
+      }
+    });
+
     productForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const errorBox = document.getElementById('productError');
@@ -3665,9 +3722,11 @@
       const price = document.getElementById('prodPrice').value.trim();
       const description = document.getElementById('prodDesc').value.trim();
       const file = prodPhotoFile.files && prodPhotoFile.files[0];
+      const file2 = prodPhoto2File.files && prodPhoto2File.files[0];
       let photoUrl = prodPhotoUrl.value.trim() || (editingProduct ? editingProduct.photo_url : '');
+      let photoUrl2 = prodPhoto2Url.value.trim() || (editingProduct ? (editingProduct.photo_url_2 || '') : '');
 
-      const hasFilesToUpload = Boolean(file) || Array.from(colorVariantsList.querySelectorAll('input[type="file"]')).some((inp) => inp.files && inp.files[0]);
+      const hasFilesToUpload = Boolean(file) || Boolean(file2) || Array.from(colorVariantsList.querySelectorAll('input[type="file"]')).some((inp) => inp.files && inp.files[0]);
 
       if (!file && !photoUrl) {
         errorBox.textContent = currentLang === 'ar'
@@ -3683,15 +3742,25 @@
       uploadStatusMsg.classList.add('visible');
 
       try {
-        // Upload main photo and all color variant photos IN PARALLEL for speed
-        const [uploadedMainUrl, colors] = await Promise.all([
+        // Upload main photo, second photo, and all color variant photos IN PARALLEL for speed
+        const [uploadedMainUrl, uploadedSecondUrl, colors] = await Promise.all([
           file ? uploadToCloudinary(file) : Promise.resolve(photoUrl),
+          file2 ? uploadToCloudinary(file2) : Promise.resolve(photoUrl2),
           collectColorVariants()
         ]);
         photoUrl = uploadedMainUrl;
+        photoUrl2 = uploadedSecondUrl;
 
         uploadStatusText.textContent = I18N[currentLang].savingProduct;
-        const payload = { category, name, price, description, colors, photo_url: photoUrl };
+        const payload = {
+          category,
+          name,
+          price,
+          description,
+          colors,
+          photo_url: photoUrl,
+          photo_url_2: photoUrl2 || null
+        };
 
         if (editingProduct) {
           const { error: updateError } = await supabase
